@@ -1,72 +1,1996 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; img-src data:; base-uri 'none'; form-action 'none'"><title>NetBurn Orbital NOC | Network Analytics</title><style>
-:root{color-scheme:dark;--bg:#070c15;--panel:#0d1623;--line:#233549;--fg:#dce7f1;--muted:#8296ac;--cyan:#00dce9;--green:#48f2a1;--amber:#ffc76c}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:14px system-ui,sans-serif}header{border-bottom:1px solid var(--line);padding:20px clamp(16px,4vw,48px);display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}h1,h2,h3,p{margin:0}h1{font:700 24px ui-monospace,monospace;letter-spacing:-1px}h2{font-size:17px;margin-bottom:14px}small,.muted{color:var(--muted)}button,input,select{background:#142234;border:1px solid #30465b;color:var(--fg);padding:10px 12px;border-radius:7px;font:inherit}button{cursor:pointer}button:hover,.selected{color:var(--cyan);border-color:var(--cyan)}button:disabled{opacity:.4;cursor:default}input,select{min-width:0;width:100%}input[type=file]{display:none}.mono,.tag,pre{font-family:ui-monospace,Consolas,monospace}.tag{color:var(--cyan);font-size:11px;letter-spacing:1px}.status{color:var(--green);border:1px solid #225947;padding:7px 10px;border-radius:6px;font:12px monospace}.main{max-width:1400px;padding:20px;margin:auto}.notice{padding:12px 14px;margin:0 0 16px;border:1px solid #35506a;background:#102033;color:#b7dbed;border-radius:8px;line-height:1.5}.bad{color:#ffac97;border-color:#8b423c}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:14px;min-width:0}.metric{font:700 26px ui-monospace,monospace;color:var(--cyan);margin:12px 0;overflow-wrap:anywhere}.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.bar{height:8px;border-radius:8px;background:#263748;overflow:hidden;margin:14px 0}.bar i{height:100%;width:0;display:block;background:linear-gradient(90deg,#008ab3,var(--green));transition:width .2s}.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}.controls{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.fieldgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}label{display:grid;gap:5px;font-size:12px;color:var(--muted)}.chart{height:130px;display:flex;align-items:end;gap:3px;padding-top:12px;border-bottom:1px solid var(--line);background:repeating-linear-gradient(to top,transparent 0,transparent 31px,#1e3140 32px,#1e3140 33px)}.chart i{flex:1;min-width:2px;max-width:30px;background:linear-gradient(var(--cyan),#1e636e);border-radius:3px 3px 0 0}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:13px;text-align:left;white-space:nowrap}th,td{border-bottom:1px solid var(--line);padding:12px 10px}th{font-size:11px;color:var(--muted);text-transform:uppercase}#orbitalView{display:none}.hacker #orbitalView{display:block}.hacker{--bg:#03080e;--panel:#07151d;--line:#12414c;--cyan:#00f0ff;--green:#00ff87}.orbit-shell{min-height:390px;display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:14px;align-items:center}.terminal{border:1px solid #1b4b43;background:#050e13;border-radius:8px;padding:12px;min-height:100px;color:var(--green);margin-bottom:10px}.terminal pre{font-size:11px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;margin:10px 0 0}.orbital{position:relative;aspect-ratio:1;max-width:360px;width:100%;margin:auto;border:1px solid #125568;border-radius:50%;background:radial-gradient(circle,#0d4254 0,transparent 46%),repeating-radial-gradient(circle,transparent 0,transparent 27px,#154450 28px,transparent 29px);display:grid;place-items:center;overflow:hidden}.orbital:before,.orbital:after{content:"";position:absolute;inset:12%;border:1px dashed #207c87;border-radius:50%;transform:rotate(25deg) scaleY(.56)}.orbital:after{transform:rotate(-40deg) scaleY(.56)}.planet{z-index:1;border:1px solid var(--cyan);height:28%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;box-shadow:0 0 32px #00dce933;color:var(--cyan);font:700 15px monospace;background:#071e2b}.sweep{position:absolute;inset:0;background:conic-gradient(from 0deg,transparent 0deg,transparent 300deg,#00ff871e 360deg);animation:spin 7s linear infinite;animation-play-state:paused}.running .sweep{animation-play-state:running}@keyframes spin{to{transform:rotate(360deg)}}.hud{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;font:12px monospace;color:var(--green);padding:12px}.console{background:#040a0e;border:1px solid #235343;border-radius:8px;padding:14px;color:var(--green);height:190px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.6 monospace}.cmd{display:flex;gap:8px;margin-top:8px}.cmd input{flex:1}.cmd button{width:auto}footer{padding:10px;color:var(--muted);font-size:12px;line-height:1.6}@media(max-width:850px){.grid{grid-template-columns:1fr 1fr}.cols{grid-template-columns:1fr}.orbit-shell{grid-template-columns:1fr 1fr}.orbital{grid-column:1/-1;grid-row:1;max-width:260px}.main{padding:12px}.metric{font-size:21px}}@media(max-width:430px){.fieldgrid{grid-template-columns:1fr}.panel{padding:13px}.orbit-shell{grid-template-columns:1fr}.orbital{grid-column:1}.metric{font-size:18px}}@media(prefers-reduced-motion:reduce){.sweep{animation:none}}
-</style></head><body><header><div><span class="tag">NOC / PERSONAL NETWORK ANALYTICS</span><h1>NetBurn Orbital NOC</h1><small>Exact-byte ledger · forensic console · dual mode</small></div><div class="controls"><span id="status" class="status">LOCAL LEDGER</span><button id="modeSimple" class="selected">[ SIMPLE MODE ]</button><button id="modeHacker">[ HACKER // ORBITAL ]</button></div></header><main class="main"><div id="notice" class="notice">Local analytics only. Enter measured usage or import evidence. Offline replay is synthetic, generates no network requests, and never affects the monthly ledger.</div><section id="orbitalView" class="panel"><div class="row"><span class="tag">ORBITAL CONTROL / LOCAL SIGNAL</span><span class="tag" id="hSource"></span></div><div class="hud">SPEED: <b id="hSpeed"></b> BYTES: <b id="hBytes"></b> QUOTA: <b id="hQuota"></b></div><div class="orbit-shell"><div><div class="terminal"><span class="tag">T01 :: TRACE</span><pre id="t1"></pre></div><div class="terminal"><span class="tag">T02 :: BYTE_HEX</span><pre id="t2"></pre></div></div><div class="orbital" id="orbital"><div class="sweep"></div><div class="planet">NOC</div></div><div><div class="terminal"><span class="tag">T03 :: LINK_STATS</span><pre id="t3"></pre></div><div class="terminal"><span class="tag">T04 :: SINK_MONITOR</span><pre id="t4"></pre></div></div></div></section><div class="grid"><div class="panel"><span class="tag">LIVE THROUGHPUT</span><div id="live" class="metric"></div><small id="liveSub"></small></div><div class="panel"><span id="sessionLabel" class="tag"></span><div class="metric" id="session"></div><small id="exact"></small><div class="bar"><i id="replayProgress"></i></div></div><div class="panel"><span class="tag">AVG / PEAK SPEED</span><div id="avg" class="metric"></div><small id="peak"></small></div><div class="panel"><span class="tag" id="elapsedLabel"></span><div id="elapsed" class="metric"></div><small id="eta"></small></div></div><section class="panel"><div class="row"><h2>Monthly quota tracker <span class="tag" id="month"></span></h2><span id="remaining" class="mono"></span></div><div class="row"><strong id="quota"></strong><small id="quotaExact"></small></div><div class="bar"><i id="quotaBar"></i></div><form id="goalForm" class="controls"><label>Monthly budget (decimal GB)<input id="goalInput" inputmode="decimal" required></label><button>Set budget</button></form><small>Calendar month in your local timezone; no simulated traffic included. Local records are not an ISP billing statement.</small></section><div class="cols"><section class="panel"><h2>Offline replay controls</h2><small>60-second synthetic trace to demonstrate calculations and visualizations. No requests to external endpoints.</small><div class="controls"><button id="start">▶ START REPLAY</button><button id="pause">⏸ PAUSE</button><button id="stop">■ STOP</button><button id="back">Ledger view</button></div><h2 style="margin-top:20px">Throughput chart</h2><small id="chartLabel"></small><div id="chart" class="chart"></div></section><section class="panel"><h2>Measured usage entry</h2><form id="recordForm"><div class="fieldgrid"><label>Application / session<input id="label" placeholder="Chrome, YouTube, device..." required maxlength="120"></label><label>Time (optional)<input id="date" type="datetime-local"></label><label>Data quantity<input id="amount" inputmode="decimal" placeholder="e.g. 12.5" required></label><label>Decimal unit<select id="unit"><option>B</option><option>KB</option><option selected>MB</option><option>GB</option></select></label><label>Measured duration (ms, optional)<input id="duration" type="number" min="1" step="1" placeholder="1000"></label></div><div class="controls"><button>Add record</button><button type="button" id="page">Record this page transfer</button></div></form><small>Page timing measures only this document when the browser exposes its transfer size.</small></section></div><section class="panel"><div class="row"><h2>Session history / evidence ledger</h2><small id="historyCount"></small></div><div class="controls"><button id="import">Import JSON</button><input type="file" id="file" accept=".json,application/json"><button id="json">Export JSON</button><button id="csv">Export CSV</button><button id="clear">Clear history</button><input id="filter" placeholder="Filter application, source or date" style="max-width:280px"></div><div class="scroll"><table><thead><tr><th>Timestamp</th><th>Application</th><th>Source</th><th>Usage</th><th>Exact bytes</th><th>Interval average</th></tr></thead><tbody id="history"></tbody></table></div><small>Shows newest 250 matching records; exports include all records. IDs are deduplicated on import.</small></section><section class="panel"><h2>0x Terminal / forensic queries</h2><pre id="output" class="console" role="log"></pre><form id="cmdForm" class="cmd"><input id="cmd" autocomplete="off" placeholder="usage / quota / autopsy" aria-label="Forensic command"><button>RUN</button></form></section><footer>NetBurn Orbital NOC v3 · Decimal units: 1 KB = 1,000 B, 1 MB = 1,000,000 B, 1 GB = 1,000,000,000 B. Average speed is weighted across records with known durations; peak is the highest recorded interval average, not instantaneous line speed. Personal data stays in browser storage; no cross-device sync or OS-wide collector is provided.</footer></main><script>function core(){
- const MAX=9223372036854775807n;
- function integer(v){if(typeof v==="number"&&!Number.isSafeInteger(v))throw Error("Use a decimal byte string for large integers");if(!/^\d{1,19}$/.test(String(v)))throw Error("Bytes must be a non-negative whole number");const n=BigInt(v);if(n>MAX)throw Error("Byte count exceeds supported range");return n}
- function decimal(v,unit){let m=/^(\d{1,12})(?:\.(\d{1,9}))?$/.exec(String(v).trim());if(!m)throw Error("Enter a positive decimal quantity");const d={B:1n,KB:1000n,MB:1000000n,GB:1000000000n}[unit];if(!d)throw Error("Invalid unit");const f=m[2]||"",div=10n**BigInt(f.length),numerator=BigInt(m[1]+f)*d;if(numerator%div)throw Error("Quantity must resolve to whole bytes");return integer(String(numerator/div))}
- function month(t){const d=new Date(t);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")}
- function record(r){if(!r||typeof r!=="object")throw Error("Invalid record");const bytes=integer(r.bytes);if(bytes===0n)throw Error("Record must contain at least one byte");const t=Date.parse(r.timestamp);if(!Number.isFinite(t))throw Error("Invalid timestamp");const durationMs=r.durationMs==null||r.durationMs===""?null:Number(r.durationMs);if(durationMs!==null&&(!Number.isSafeInteger(durationMs)||durationMs<=0))throw Error("Duration must be a positive integer in milliseconds");const label=String(r.label||"Unclassified").slice(0,120),source=String(r.source||"imported").slice(0,80);const timestamp=new Date(t).toISOString();const id=String(r.id||JSON.stringify([timestamp,String(bytes),durationMs,label,source])).slice(0,600);return {id,timestamp,label,source,bytes:String(bytes),durationMs}}
- function merge(a,b){const m=new Map();for(const r of [...a,...b]){const x=record(r);if(!m.has(x.id))m.set(x.id,x);else if(JSON.stringify(m.get(x.id))!==JSON.stringify(x))throw Error("Conflicting record ID: "+x.id)}return [...m.values()].sort((a,b)=>b.timestamp.localeCompare(a.timestamp))}
- const total=rs=>rs.reduce((a,r)=>a+BigInt(r.bytes),0n);
- const rate=(b,ms)=>ms>0?Number(b)*.008/ms:0;
- function stats(rs){const timed=rs.filter(r=>r.durationMs!==null);const ms=timed.reduce((n,r)=>n+r.durationMs,0);return {bytes:total(rs),timedBytes:total(timed),ms,avg:ms?rate(total(timed),ms):null,peak:timed.length?Math.max(...timed.map(r=>rate(BigInt(r.bytes),r.durationMs))):null}}
- function fixed(b,d){const x=(b*100n+d/2n)/d;return String(x/100n)+"."+String(x%100n).padStart(2,"0")}
- function format(b){for(const [unit,d] of [["TB",1000000000000n],["GB",1000000000n],["MB",1000000n],["KB",1000n]])if(b>=d)return fixed(b,d)+" "+unit;return b+" B"}
- const pct=(b,g)=>g>0n?Number(b*10000n/g)/100:0;
- function replay(samples,ms){let left=Math.max(0,Math.floor(ms)),b=0n,elapsed=0,peak=0,live=0;for(const s of samples){const take=Math.min(left,s.durationMs);if(take<=0)break;const chunk=BigInt(s.bytes)*BigInt(take)/BigInt(s.durationMs);b+=chunk;elapsed+=take;left-=take;live=rate(BigInt(s.bytes),s.durationMs);peak=Math.max(peak,live);if(take<s.durationMs)break}return {bytes:b,elapsed,avg:rate(b,elapsed),peak,live}}
- return {integer,decimal,month,record,merge,total,rate,stats,format,pct,replay};
-}
-(function app(){
- const c=core(),$=id=>document.getElementById(id),KEY="netburn.ledger.v3",GOAL="netburn.goal.v3",esc=x=>String(x).replace(/[&<>"']/g,k=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[k]));
- let records=[],goal=1000000000000n,mode="simple",replayState="idle",elapsed=0,started=0,log=[],timer=null,filter="";
- const sample=Array.from({length:60},(_,i)=>({bytes:String((i%7+2)*130000+(i%11===0?1000000:0)),durationMs:1000}));
- const sampleTotal=sample.reduce((n,r)=>n+BigInt(r.bytes),0n);
- function load(){try{records=c.merge([],JSON.parse(localStorage.getItem(KEY)||"[]"));goal=c.integer(localStorage.getItem(GOAL)||"1000000000000");if(goal===0n)goal=1000000000000n}catch(e){notice("Stored data could not be read: "+e.message,true)}}
- function persist(next){localStorage.setItem(KEY,JSON.stringify(next));records=next}
- function notice(s,bad=false){$("notice").textContent=s;$("notice").classList.toggle("bad",bad)}
- function speed(v){return v===null?"—":v.toFixed(2)+" Mbps"}
- function seconds(ms){let s=Math.floor(ms/1000);return [Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(n=>String(n).padStart(2,"0")).join(":")}
- function download(name,text,type){const url=URL.createObjectURL(new Blob([text],{type}));const a=document.createElement("a");a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
- const monthRows=()=>records.filter(r=>c.month(r.timestamp)===c.month(Date.now()));
- function currentReplay(){const ms=elapsed+(replayState==="running"?performance.now()-started:0);return c.replay(sample,Math.min(ms,60000))}
- function render(){
-  const rows=monthRows(),st=c.stats(rows),rp=currentReplay(),playing=replayState==="running"||replayState==="paused",active=replayState!=="idle",ratio=c.pct(st.bytes,goal),now=new Date();
-  $("month").textContent=c.month(now);$("status").textContent=replayState==="running"?"LOCAL REPLAY ACTIVE":replayState==="paused"?"REPLAY PAUSED":"LOCAL LEDGER";
-  $("quota").textContent=c.format(st.bytes)+" / "+c.format(goal);$("quotaExact").textContent=st.bytes.toLocaleString()+" B recorded · "+ratio.toFixed(2)+"%";$("quotaBar").style.width=Math.min(100,ratio)+"%";
-  $("remaining").textContent=c.format(st.bytes>=goal?0n:goal-st.bytes)+" remaining";$("session").textContent=c.format(active?rp.bytes:st.bytes);$("exact").textContent=(active?rp.bytes:st.bytes).toLocaleString()+" bytes";
-  $("sessionLabel").textContent=active?"SIMULATED REPLAY BYTES":"MONTHLY RECORDED BYTES";$("live").textContent=active?(replayState==="running"?speed(rp.live):"0.00 Mbps"):"—";
-  $("liveSub").textContent=active?(replayState==="running"?(rp.live/8).toFixed(2):"0.00")+" MB/s · simulated":"No live device collector";
-  $("avg").textContent=speed(active?rp.avg:st.avg);$("peak").textContent="Peak interval: "+speed(active?rp.peak:st.peak);
-  $("elapsed").textContent=seconds(active?rp.elapsed:st.ms);$("elapsedLabel").textContent=active?"REPLAY ACTIVE TIME":"SUM OF REPORTED DURATIONS";$("eta").textContent=active?"Replay: "+seconds(60000-rp.elapsed)+" remaining":"Monthly remaining: "+c.format(st.bytes>=goal?0n:goal-st.bytes);
-  $("replayProgress").style.width=(active?c.pct(rp.bytes,sampleTotal):0)+"%";
-  $("start").disabled=replayState==="running";$("start").textContent=replayState==="paused"?"▶ RESUME REPLAY":"▶ START REPLAY";$("pause").disabled=replayState!=="running";$("stop").disabled=!playing;$("back").disabled=!active;
-  $("historyCount").textContent=records.length+" records · local storage";const filtered=records.filter(r=>[r.label,r.source,r.timestamp].join(" ").toLowerCase().includes(filter));
-  $("history").innerHTML=filtered.slice(0,250).map(r=>`<tr><td>${esc(new Date(r.timestamp).toLocaleString())}</td><td>${esc(r.label)}</td><td>${esc(r.source)}</td><td title="${esc(r.bytes)} bytes">${esc(c.format(BigInt(r.bytes)))}</td><td class="mono">${esc(BigInt(r.bytes).toLocaleString())}</td><td>${r.durationMs===null?"—":esc(speed(c.rate(BigInt(r.bytes),r.durationMs)))}</td></tr>`).join("")||'<tr><td colspan="6" class="muted">No matching records. Import or enter measured data.</td></tr>';
-  const graph=active?sample.slice(0,Math.ceil(rp.elapsed/1000)).map(r=>c.rate(BigInt(r.bytes),r.durationMs)):rows.filter(r=>r.durationMs!==null).slice(0,60).reverse().map(r=>c.rate(BigInt(r.bytes),r.durationMs));
-  const max=Math.max(1,...graph);$("chart").innerHTML=graph.map(v=>`<i title="${v.toFixed(2)} Mbps" style="height:${Math.max(2,v/max*100)}%"></i>`).join("")||'<span class="muted">No timed samples available</span>';$("chartLabel").textContent=active?"Simulated 1-second intervals":"Latest recorded timed intervals (up to 60)";
-  $("hSpeed").textContent=$("live").textContent;$("hBytes").textContent=$("session").textContent;$("hQuota").textContent=ratio.toFixed(2)+"%";$("hSource").textContent=active?"OFFLINE / SIMULATED":"LOCAL / RECORDED";$("orbital").classList.toggle("running",replayState==="running");
-  $("t1").textContent=active?"REPLAY :: no network requests\n"+rp.elapsed+" ms elapsed\n"+rp.bytes+" virtual bytes":"LOCAL LEDGER :: "+records.length+" records\nSource: manual / imported / page timing\nNo active network engine";
-  $("t2").textContent="BYTE LEDGER\n"+st.bytes+" B this month\n0x"+st.bytes.toString(16).toUpperCase()+" (hex byte count)\nNo packet payload captured";
-  $("t3").textContent="LINK STATS\nAverage: "+speed(st.avg)+"\nPeak interval: "+speed(st.peak)+"\nTimed duration: "+seconds(st.ms);
-  $("t4").textContent="SINK MONITOR\nExternal test traffic: none\nReplay bytes excluded from quota\nData stays in this browser";
- }
- function tick(){if(replayState!=="running")return;if(performance.now()-started+elapsed>=60000){elapsed=60000;replayState="completed";clearInterval(timer);notice("Offline replay complete. Recorded quota unchanged.")}render()}
- function start(){if(replayState==="running")return;if(replayState!=="paused")elapsed=0;started=performance.now();replayState="running";clearInterval(timer);timer=setInterval(tick,250);notice("Offline simulated trace: no network traffic is generated or added to usage.");render()}
- function pause(){if(replayState!=="running")return;elapsed=Math.min(60000,elapsed+performance.now()-started);replayState=elapsed>=60000?"completed":"paused";clearInterval(timer);render()}
- function stop(){if(replayState==="running")elapsed=Math.min(60000,elapsed+performance.now()-started);replayState="completed";clearInterval(timer);render()}
- function add(input){const next=c.merge(records,input);if(next.length>10000)throw Error("Maximum 10,000 local records");persist(next);notice((next.length)+" records saved locally. Repeated record IDs are deduplicated.");render()}
- function command(input){const s=input.trim().toLowerCase(),st=c.stats(monthRows());if(s==="clear"){log=[];return}let result;if(s==="help")result="help | status | usage | quota | timeline | autopsy | clear";else if(s==="status")result="LOCAL-ONLY / "+records.length+" records / "+replayState;else if(s==="usage")result=st.bytes+" B | "+c.format(st.bytes)+" | average "+speed(st.avg);else if(s==="quota")result=c.month(Date.now())+" | "+c.format(st.bytes)+" / "+c.format(goal)+" | "+c.pct(st.bytes,goal).toFixed(2)+"%";else if(s==="timeline")result=records.slice(0,12).map(r=>r.timestamp+" | "+r.label+" | "+r.bytes+" B").join("\n")||"No evidence records.";else if(s==="autopsy")result="MONTHLY AUTOPSY\nExact bytes: "+st.bytes+"\nTimed bytes: "+st.timedBytes+"\nAverage timed interval: "+speed(st.avg)+"\nPeak interval: "+speed(st.peak)+"\nSources: "+[...new Set(monthRows().map(r=>r.source))].join(", ")+"\nNo packet or device-wide attribution.";else result="Unknown command. This terminal only queries the local ledger.";log.push("analyst@netburn:~$ "+input,result);log=log.slice(-80)}
- $("cmdForm").onsubmit=e=>{e.preventDefault();command($("cmd").value);$("output").textContent=log.join("\n");$("output").scrollTop=$("output").scrollHeight;$("cmd").value=""};
- $("modeSimple").onclick=()=>{mode="simple";document.body.classList.remove("hacker");$("modeSimple").classList.add("selected");$("modeHacker").classList.remove("selected")};
- $("modeHacker").onclick=()=>{mode="hacker";document.body.classList.add("hacker");$("modeHacker").classList.add("selected");$("modeSimple").classList.remove("selected")};
- $("start").onclick=start;$("pause").onclick=pause;$("stop").onclick=stop;$("back").onclick=()=>{clearInterval(timer);replayState="idle";elapsed=0;render()};
- $("recordForm").onsubmit=e=>{e.preventDefault();try{const bytes=c.decimal($("amount").value,$("unit").value);const dur=$("duration").value;const timestamp=$("date").value?new Date($("date").value).toISOString():new Date().toISOString();add([{id:crypto.randomUUID(),bytes:String(bytes),timestamp,label:$("label").value,source:"manual",durationMs:dur?Number(dur):null}]);$("amount").value=""}catch(e){notice(e.message,true)}};
- $("goalForm").onsubmit=e=>{e.preventDefault();try{const g=c.decimal($("goalInput").value,"GB");if(g===0n)throw Error("Quota must be positive");localStorage.setItem(GOAL,String(g));goal=g;notice("Monthly budget saved.");render()}catch(e){notice(e.message,true)}};
- $("import").onclick=()=>$("file").click();$("file").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{if(f.size>5*1024*1024)throw Error("Maximum import size 5 MiB");const j=JSON.parse(await f.text());const rs=Array.isArray(j)?j:j.records;if(!Array.isArray(rs)||rs.length>10000)throw Error("Expected JSON array or {records:[...]} with up to 10,000 records");if(j.mode==="demo"||j.mode==="simulation"||rs.some(r=>["demo","simulation","replay"].includes(String(r?.source).toLowerCase())))throw Error("Synthetic traces cannot enter measured quota");add(rs)}catch(e){notice("Import rejected: "+e.message,true)}finally{e.target.value=""}};
- $("json").onclick=()=>download("netburn-evidence.json",JSON.stringify({schema:"netburn.ledger.v1",exportedAt:new Date().toISOString(),records},null,2),"application/json");
- $("csv").onclick=()=>{const cell=v=>'"'+String(v??"").replace(/^[=+\-@\t\r]/,"'$&").replace(/"/g,'""')+'"';download("netburn-ledger.csv",["timestamp,label,source,bytes,durationMs",...records.map(r=>[r.timestamp,r.label,r.source,r.bytes,r.durationMs].map(cell).join(","))].join("\r\n"),"text/csv")};
- $("page").onclick=()=>{try{const nav=performance.getEntriesByType("navigation")[0];if(!nav||!Number.isSafeInteger(nav.transferSize)||nav.transferSize<=0)throw Error("Page transfer size unavailable (cached or restricted). No record created.");add([{id:"page:"+performance.timeOrigin,bytes:String(nav.transferSize),timestamp:new Date(performance.timeOrigin).toISOString(),label:"This dashboard document",source:"browser navigation timing",durationMs:null}]);notice("Recorded this document's reported transfer size only; not whole device or ISP usage.")}catch(e){notice(e.message,true)}};
- $("clear").onclick=()=>{if(confirm("Delete all records stored in this browser?")){try{persist([]);notice("Local ledger cleared.");render()}catch(e){notice(e.message,true)}}};
- $("filter").oninput=e=>{filter=e.target.value;render()};window.addEventListener("storage",e=>{if([KEY,GOAL,null].includes(e.key)){load();render()}});document.addEventListener("visibilitychange",()=>{if(!document.hidden)render()});setInterval(()=>{if(replayState!=="running")render()},30000);
- load();$("goalInput").value=String(Number(goal)/1e9);log=["NETBURN // ORBITAL FORENSIC TERMINAL","Read-only commands. Type help."];$("output").textContent=log.join("\n");render();
-})();</script></body></html>
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NetBurn Orbital NOC — Dual-Mode Bandwidth Burn & Network Analytics</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      --space-bg: #02060d;
+      --nasa-cyan: #00f0ff;
+      --nasa-green: #00ff66;
+      --nasa-amber: #ffb800;
+      --term-alpha: 0.25;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #070b14;
+      color: #e2e8f0;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    body.hacker-active {
+      background-color: var(--space-bg);
+      overflow: hidden;
+      height: 100vh;
+      width: 100vw;
+    }
+
+    /* Custom subtle scrollbars */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(15, 23, 42, 0.4);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(0, 240, 255, 0.3);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(0, 240, 255, 0.55);
+    }
+
+    /* Hacker Mode Top HUD Glass */
+    .hud-glass {
+      background: rgba(2, 10, 20, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(0, 240, 255, 0.32);
+      box-shadow: 0 0 24px rgba(0, 240, 255, 0.08), inset 0 0 16px rgba(0, 240, 255, 0.04);
+    }
+
+    /* Ghost-HUD Floating Terminals */
+    .ghost-terminal {
+      position: fixed;
+      background: rgba(2, 10, 20, var(--term-alpha));
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
+      border: 1px solid rgba(0, 240, 255, 0.38);
+      box-shadow: 0 0 22px rgba(0, 240, 255, 0.1), inset 0 0 14px rgba(0, 240, 255, 0.03);
+      pointer-events: auto;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .ghost-terminal.ghost-green {
+      border-color: rgba(0, 255, 102, 0.38);
+      box-shadow: 0 0 22px rgba(0, 255, 102, 0.1), inset 0 0 14px rgba(0, 255, 102, 0.03);
+    }
+    .ghost-terminal:hover {
+      border-color: rgba(0, 240, 255, 0.75);
+    }
+    .ghost-terminal.ghost-green:hover {
+      border-color: rgba(0, 255, 102, 0.75);
+    }
+    .ghost-terminal pre {
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.98), 0 0 8px rgba(0, 240, 255, 0.32);
+    }
+    .ghost-terminal.ghost-green pre {
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.98), 0 0 8px rgba(0, 255, 102, 0.32);
+    }
+    .ghost-terminal.minimized {
+      height: auto !important;
+      min-height: 0 !important;
+      width: 245px !important;
+    }
+    .ghost-terminal.minimized .term-body,
+    .ghost-terminal.minimized .term-resize-handle {
+      display: none !important;
+    }
+
+    .term-drag-handle {
+      cursor: grab;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+    }
+    .term-drag-handle:active {
+      cursor: grabbing;
+    }
+
+    .term-resize-handle {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 18px;
+      height: 18px;
+      cursor: nwse-resize;
+      touch-action: none;
+      z-index: 5;
+      background: linear-gradient(135deg, transparent 50%, rgba(0, 240, 255, 0.55) 50%, rgba(0, 240, 255, 0.9) 100%);
+      border-bottom-right-radius: 0.75rem;
+    }
+    .ghost-green .term-resize-handle {
+      background: linear-gradient(135deg, transparent 50%, rgba(0, 255, 102, 0.55) 50%, rgba(0, 255, 102, 0.9) 100%);
+    }
+
+    /* Optional CRT Scanline Overlay */
+    #crtOverlay {
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.22) 0px,
+        rgba(0, 0, 0, 0.22) 1px,
+        transparent 1px,
+        transparent 3px
+      );
+      pointer-events: none !important;
+      z-index: 9999;
+    }
+
+    #orbitalCanvas {
+      pointer-events: none !important;
+    }
+
+    /* Status pulse dot */
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.88); }
+    }
+    .animate-pulse-glow {
+      animation: pulseGlow 1.5s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
+
+  <!-- Full-Screen 3D Wireframe Orbital Canvas (Hacker Mode Background) -->
+  <canvas id="orbitalCanvas" class="fixed inset-0 w-full h-full z-0 hidden pointer-events-none"></canvas>
+
+  <!-- Optional CRT Scanline Overlay -->
+  <div id="crtOverlay" class="fixed inset-0 z-[9999] hidden pointer-events-none"></div>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="fixed bottom-4 right-4 z-[1050] flex flex-col gap-2 pointer-events-none max-w-sm"></div>
+
+  <!-- ===================================================================== -->
+  <!-- TOP GLOBAL HEADER (Visible in Simple Mode)                            -->
+  <!-- ===================================================================== -->
+  <header id="simpleHeader" class="sticky top-0 z-[1000] pointer-events-auto border-b border-slate-800/80 bg-[#070b14]/90 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-500/20 to-emerald-500/20 border border-cyan-500/40 flex items-center justify-center shadow-lg shadow-cyan-500/10">
+          <svg class="w-5 h-5 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-sm sm:text-base font-bold tracking-tight text-slate-100 flex items-center gap-2">
+            NetBurn Orbital NOC
+            <span id="headerStatusBadge" class="px-2 py-0.5 text-[10px] font-mono font-semibold rounded-full bg-slate-800 text-slate-400 border border-slate-700">IDLE</span>
+          </h1>
+          <p class="text-[11px] text-slate-400 font-mono">Hosted visual preview • download engine disabled • 1 TB Monthly Goal</p>
+        </div>
+      </div>
+
+      <!-- Mode Switcher -->
+      <div class="flex items-center gap-2">
+        <div class="inline-flex items-center p-1 rounded-xl bg-slate-900 border border-slate-800">
+          <button id="btnSimpleModeTop" class="px-3 py-1.5 rounded-lg text-xs font-mono font-semibold transition bg-cyan-500/20 text-cyan-300 border border-cyan-500/40">
+            [ SIMPLE MODE ]
+          </button>
+          <button id="btnHackerModeTop" class="px-3 py-1.5 rounded-lg text-xs font-mono font-semibold transition text-slate-400 hover:text-[#00ff66] border border-transparent">
+            [ HACKER MODE ]
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- SIMPLE MODE: CLEAN DARK NOC ANALYTICS DASHBOARD                       -->
+  <!-- ===================================================================== -->
+  <main id="simpleModeView" class="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+    <!-- Row 1: KPI Cards -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <!-- Live Speed -->
+      <div class="rounded-2xl bg-slate-900/80 border border-slate-800 p-4 shadow-lg">
+        <div class="flex items-center justify-between text-xs font-mono text-slate-400 mb-1">
+          <span>LIVE THROUGHPUT</span>
+          <span class="text-cyan-400">REAL-TIME</span>
+        </div>
+        <div id="kpiLiveMbps" class="text-2xl sm:text-3xl font-mono font-bold text-cyan-400 tabular-nums">0.00 <span class="text-sm font-normal text-slate-400">Mbps</span></div>
+        <div id="kpiLiveMBs" class="text-xs font-mono text-slate-400 mt-1 tabular-nums">0.00 MB/s</div>
+      </div>
+
+      <!-- Session Burned -->
+      <div class="rounded-2xl bg-slate-900/80 border border-slate-800 p-4 shadow-lg">
+        <div class="flex items-center justify-between text-xs font-mono text-slate-400 mb-1">
+          <span>SESSION BURNED</span>
+          <span id="kpiTargetLabel" class="text-emerald-400">TARGET: 35 GB</span>
+        </div>
+        <div id="kpiSessionBurned" class="text-2xl sm:text-3xl font-mono font-bold text-emerald-400 tabular-nums">0.00 <span class="text-sm font-normal text-slate-400">GB</span></div>
+        <div class="w-full h-1.5 bg-slate-800 rounded-full mt-2 overflow-hidden">
+          <div id="kpiSessionBar" class="h-full bg-gradient-to-r from-cyan-400 to-emerald-400 transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Avg / Peak Speed -->
+      <div class="rounded-2xl bg-slate-900/80 border border-slate-800 p-4 shadow-lg">
+        <div class="flex items-center justify-between text-xs font-mono text-slate-400 mb-1">
+          <span>AVG / PEAK SPEED</span>
+          <span class="text-amber-400">SESSION</span>
+        </div>
+        <div id="kpiAvgMbps" class="text-2xl sm:text-3xl font-mono font-bold text-slate-100 tabular-nums">0.00 <span class="text-sm font-normal text-slate-400">Mbps</span></div>
+        <div id="kpiPeakMbps" class="text-xs font-mono text-amber-400 mt-1 tabular-nums">Peak: 0.00 Mbps</div>
+      </div>
+
+      <!-- Elapsed & ETA -->
+      <div class="rounded-2xl bg-slate-900/80 border border-slate-800 p-4 shadow-lg">
+        <div class="flex items-center justify-between text-xs font-mono text-slate-400 mb-1">
+          <span>ELAPSED / ETA</span>
+          <span id="kpiActiveWorkers" class="text-slate-300">0/4 WORKERS</span>
+        </div>
+        <div id="kpiElapsed" class="text-2xl sm:text-3xl font-mono font-bold text-slate-100 tabular-nums">00:00:00</div>
+        <div id="kpiEta" class="text-xs font-mono text-slate-400 mt-1 tabular-nums">ETA: --:--:--</div>
+      </div>
+    </section>
+
+    <!-- Row 2: 1 TB Monthly Quota Progress Bar -->
+    <section class="rounded-2xl bg-slate-900/80 border border-slate-800 p-5 shadow-lg">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+        <div>
+          <h2 class="text-sm font-semibold text-slate-100 flex items-center gap-2">
+            Monthly 1 TB (1,000 GB) Quota Tracker
+            <span id="monthlyPctBadge" class="px-2 py-0.5 rounded-full text-[11px] font-mono bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">0.00%</span>
+          </h2>
+          <p class="text-xs text-slate-400 font-mono mt-0.5">Persisted locally in browser storage • Zero disk files created</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <div id="monthlySummaryText" class="text-xs sm:text-sm font-mono text-slate-200 tabular-nums">0.00 GB / 1,000.00 GB</div>
+          <button id="btnResetMonthly" class="px-2.5 py-1.5 rounded-lg text-xs font-mono bg-rose-500/10 hover:bg-rose-500/20 text-rose-300 border border-rose-500/30 transition">
+            Reset Month
+          </button>
+        </div>
+      </div>
+      <div class="w-full h-3 bg-slate-950 rounded-full overflow-hidden border border-slate-800">
+        <div id="monthlyProgressBar" class="h-full bg-gradient-to-r from-cyan-500 via-emerald-400 to-emerald-300 transition-all duration-500" style="width: 0%"></div>
+      </div>
+    </section>
+
+    <!-- Row 3: Controls + 60s Rolling Speed Chart -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <!-- Engine Controls -->
+      <div class="lg:col-span-5 rounded-2xl bg-slate-900/80 border border-slate-800 p-5 shadow-lg space-y-5">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-semibold text-slate-100">Streaming Engine Controls</h2>
+          <span class="text-[11px] font-mono text-slate-400">/dev/null discard</span>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="grid grid-cols-3 gap-2.5">
+          <button id="btnStart" class="py-2.5 px-3 rounded-xl font-mono text-xs font-bold bg-emerald-500 hover:bg-emerald-400 text-slate-950 shadow-lg shadow-emerald-500/20 transition disabled:opacity-40 disabled:cursor-not-allowed">
+            ▶ START
+          </button>
+          <button id="btnPause" disabled class="py-2.5 px-3 rounded-xl font-mono text-xs font-bold bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 transition disabled:opacity-40 disabled:cursor-not-allowed">
+            ⏸ PAUSE
+          </button>
+          <button id="btnStop" disabled class="py-2.5 px-3 rounded-xl font-mono text-xs font-bold bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/40 transition disabled:opacity-40 disabled:cursor-not-allowed">
+            ■ STOP
+          </button>
+        </div>
+
+        <!-- Target Presets -->
+        <div>
+          <label class="block text-xs font-mono text-slate-400 mb-2">SESSION TARGET (GB)</label>
+          <div class="grid grid-cols-3 gap-2 mb-2.5" id="targetPresetsGroup">
+            <button data-target="1" class="preset-btn py-1.5 rounded-lg text-xs font-mono bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition">1 GB</button>
+            <button data-target="5" class="preset-btn py-1.5 rounded-lg text-xs font-mono bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition">5 GB</button>
+            <button data-target="10" class="preset-btn py-1.5 rounded-lg text-xs font-mono bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition">10 GB</button>
+            <button data-target="35" class="preset-btn py-1.5 rounded-lg text-xs font-mono bg-cyan-500/20 text-cyan-300 border border-cyan-500/50 transition">35 GB Daily</button>
+            <button data-target="100" class="preset-btn py-1.5 rounded-lg text-xs font-mono bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition">100 GB</button>
+            <button data-target="0" class="preset-btn py-1.5 rounded-lg text-xs font-mono bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition">Unlimited</button>
+          </div>
+          <div class="flex items-center gap-2">
+            <input id="customTargetInput" type="number" min="0.1" step="0.5" placeholder="Custom GB (e.g. 50)" class="flex-1 px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-xs font-mono text-slate-200 focus:outline-none focus:border-cyan-500" />
+            <button id="btnApplyCustomTarget" class="px-3 py-2 rounded-xl text-xs font-mono bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700 transition">Set</button>
+          </div>
+        </div>
+
+        <!-- Workers & Chunk Size -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <div class="flex justify-between text-xs font-mono text-slate-400 mb-1.5">
+              <label for="workerSlider">PARALLEL WORKERS</label>
+              <span id="workerSliderVal" class="text-cyan-400 font-bold">4</span>
+            </div>
+            <input id="workerSlider" type="range" min="1" max="8" value="4" class="w-full accent-cyan-400 cursor-pointer" />
+          </div>
+          <div>
+            <label for="chunkSizeSelect" class="block text-xs font-mono text-slate-400 mb-1.5">CHUNK SIZE</label>
+            <select id="chunkSizeSelect" class="w-full px-3 py-1.5 rounded-xl bg-slate-950 border border-slate-800 text-xs font-mono text-slate-200 focus:outline-none focus:border-cyan-500">
+              <option value="5">5 MB / req</option>
+              <option value="10">10 MB / req</option>
+              <option value="25" selected>25 MB / req</option>
+              <option value="50">50 MB / req</option>
+              <option value="100">100 MB / req</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Endpoint Selector + Test Link -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <label for="endpointSelect" class="block text-xs font-mono text-slate-400">STREAM ENDPOINT</label>
+            <button id="btnTestLink" class="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 border border-cyan-500/40 transition">
+              ⚡ Test Link
+            </button>
+          </div>
+          <select id="endpointSelect" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-xs font-mono text-slate-200 focus:outline-none focus:border-cyan-500">
+            <option value="auto" selected>Auto (Cloudflare + CDN Fallback)</option>
+            <option value="cloudflare">Cloudflare Edge</option>
+            <option value="jsdelivr">jsDelivr Global CDN</option>
+            <option value="custom">Custom CORS URL</option>
+          </select>
+          <div id="testLinkResult" class="hidden text-[11px] font-mono px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-slate-300"></div>
+        </div>
+
+        <!-- Custom CORS Endpoint -->
+        <div id="customUrlWrapper" class="hidden">
+          <label for="customUrlInput" class="block text-xs font-mono text-slate-400 mb-1.5">CUSTOM CORS ENDPOINT URL</label>
+          <input id="customUrlInput" type="url" placeholder="https://example.com/large-file.bin" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-xs font-mono text-slate-200 focus:outline-none focus:border-cyan-500" />
+        </div>
+      </div>
+
+      <!-- 60-Second Rolling Speed Chart -->
+      <div class="lg:col-span-7 rounded-2xl bg-slate-900/80 border border-slate-800 p-5 shadow-lg flex flex-col">
+        <div class="flex items-center justify-between mb-3">
+          <div>
+            <h2 class="text-sm font-semibold text-slate-100">60-Second Live Throughput Graph</h2>
+            <p class="text-xs font-mono text-slate-400">Real-time Mbps sampled every second</p>
+          </div>
+          <span id="chartScaleLabel" class="text-xs font-mono text-cyan-400">Scale: Auto</span>
+        </div>
+        <div class="relative flex-1 min-h-[240px] w-full rounded-xl bg-slate-950/90 border border-slate-800/80 overflow-hidden">
+          <canvas id="speedChartCanvas" class="w-full h-full block"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- Row 4: Per-Worker Live Status Cards -->
+    <section class="rounded-2xl bg-slate-900/80 border border-slate-800 p-5 shadow-lg">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="text-sm font-semibold text-slate-100">Parallel Worker Telemetry</h2>
+        <span class="text-xs font-mono text-slate-400">Visual preview • external streaming disabled</span>
+      </div>
+      <div id="workerCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+    </section>
+
+    <!-- Row 5: Session History Table -->
+    <section class="rounded-2xl bg-slate-900/80 border border-slate-800 p-5 shadow-lg">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <div>
+          <h2 class="text-sm font-semibold text-slate-100">Session History</h2>
+          <p class="text-xs font-mono text-slate-400">Saved automatically on stop or target completion</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="btnExportCsv" class="px-3 py-1.5 rounded-lg text-xs font-mono bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 border border-cyan-500/35 transition">
+            ⬇ Export CSV
+          </button>
+          <button id="btnClearHistory" class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition">
+            Clear History
+          </button>
+        </div>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs font-mono">
+          <thead>
+            <tr class="border-b border-slate-800 text-slate-400">
+              <th class="py-2.5 px-3">Timestamp</th>
+              <th class="py-2.5 px-3">Burned</th>
+              <th class="py-2.5 px-3">Duration</th>
+              <th class="py-2.5 px-3">Avg Speed</th>
+              <th class="py-2.5 px-3">Peak Speed</th>
+              <th class="py-2.5 px-3">Status</th>
+            </tr>
+          </thead>
+          <tbody id="historyTableBody" class="divide-y divide-slate-800/60 text-slate-300">
+            <tr>
+              <td colspan="6" class="py-6 text-center text-slate-500">No completed sessions yet.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- HACKER MODE: NASA ORBITAL MISSION CONTROL + GHOST-HUD TERMINALS       -->
+  <!-- ===================================================================== -->
+  <section id="hackerModeView" class="fixed inset-0 z-20 hidden pointer-events-none">
+
+    <!-- Compact Top HUD Bar -->
+    <div class="relative z-[1000] pointer-events-auto mx-2 sm:mx-3 mt-2 sm:mt-3 rounded-2xl hud-glass px-3 py-2.5 space-y-2">
+      <!-- Top Row: Mode Switch, Engine Controls, Live Speed, HUD Controls -->
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btnSimpleModeHacker" class="px-2.5 py-1 rounded-lg bg-slate-900/80 hover:bg-slate-800 text-slate-300 border border-cyan-500/30 transition">
+            [ SIMPLE ]
+          </button>
+          <span class="px-2.5 py-1 rounded-lg bg-[#00ff66]/15 text-[#00ff66] border border-[#00ff66]/50 font-bold">
+            [ HACKER // ORBITAL ]
+          </span>
+
+          <div class="h-4 w-px bg-cyan-500/30 mx-0.5 hidden sm:block"></div>
+
+          <button id="hBtnStart" class="px-3 py-1 rounded-lg bg-[#00ff66] hover:bg-[#33ff85] text-slate-950 font-bold transition disabled:opacity-40">
+            ▶ START
+          </button>
+          <button id="hBtnPause" disabled class="px-2.5 py-1 rounded-lg bg-[#ffb800]/20 hover:bg-[#ffb800]/30 text-[#ffb800] border border-[#ffb800]/50 font-bold transition disabled:opacity-40">
+            ⏸ PAUSE
+          </button>
+          <button id="hBtnStop" disabled class="px-2.5 py-1 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/50 font-bold transition disabled:opacity-40">
+            ■ STOP
+          </button>
+          <button id="hBtnTestLink" class="px-2.5 py-1 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 border border-cyan-500/40 font-bold transition">
+            ⚡ TEST
+          </button>
+
+          <select id="hTargetSelect" class="px-2 py-1 rounded-lg bg-[#020a14] text-[#00f0ff] border border-cyan-500/40 focus:outline-none">
+            <option value="1">1 GB</option>
+            <option value="5">5 GB</option>
+            <option value="10">10 GB</option>
+            <option value="35" selected>35 GB Daily</option>
+            <option value="100">100 GB</option>
+            <option value="0">Unlimited</option>
+          </select>
+        </div>
+
+        <!-- Live Speed Readout -->
+        <div class="flex flex-wrap items-center gap-3 text-[11px]">
+          <span class="text-slate-400">LINK: <strong id="hLinkState" class="text-[#ffb800]">STANDBY</strong></span>
+          <span class="text-slate-400">SPEED: <strong id="hLiveMbps" class="text-[#00f0ff] tabular-nums">0.00 Mbps</strong></span>
+          <span class="text-slate-400">BURNED: <strong id="hBurnedGB" class="text-[#00ff66] tabular-nums">0.00 GB</strong></span>
+          <span class="text-slate-400">1TB: <strong id="hMonthlyPct" class="text-[#00ff66] tabular-nums">0.0%</strong></span>
+        </div>
+      </div>
+
+      <!-- Bottom Row: IP/VPN Telemetry HUD + Opacity / Pure Orbital / Reset / CRT -->
+      <div class="pt-2 border-t border-cyan-500/20 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono">
+        <!-- IP / VPN Telemetry -->
+        <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+          <span class="text-[#00f0ff] font-bold">NET_ID:</span>
+          <span id="hVpnBadge" class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-600 text-[10px] font-bold">CHECKING</span>
+          <span>IP: <strong id="hIpAddr" class="text-[#00f0ff]">---.---.---.---</strong></span>
+          <span class="hidden md:inline">ISP: <strong id="hIspAsn" class="text-slate-200">Resolving...</strong></span>
+          <span>EXIT: <strong id="hExitNode" class="text-[#00ff66]">Locating...</strong></span>
+          <span>PING: <strong id="hPingMs" class="text-[#ffb800]">-- ms</strong></span>
+          <button id="hBtnRefreshIp" class="px-2 py-0.5 rounded bg-cyan-500/15 hover:bg-cyan-500/30 text-cyan-300 border border-cyan-500/40 transition">
+            ↻ REFRESH IP/VPN
+          </button>
+        </div>
+
+        <!-- HUD Controls -->
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="flex items-center gap-1.5 px-2 py-0.5 rounded-lg bg-[#020a14]/80 border border-cyan-500/30">
+            <label for="termOpacitySlider" class="text-cyan-300/80 text-[10px] font-bold">OPACITY:</label>
+            <input id="termOpacitySlider" type="range" min="5" max="95" value="25" class="w-16 sm:w-20 accent-[#00f0ff] cursor-pointer" />
+            <span id="termOpacityVal" class="text-[#00ff66] w-7 text-right tabular-nums">25%</span>
+          </div>
+          <button id="btnPureOrbital" class="px-2 py-0.5 rounded-lg bg-[#00ff66]/15 hover:bg-[#00ff66]/25 text-[#00ff66] border border-[#00ff66]/45 transition">
+            ◎ PURE ORBITAL
+          </button>
+          <button id="btnResetLayout" class="px-2 py-0.5 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 border border-cyan-500/40 transition">
+            ⊞ RESET LAYOUT
+          </button>
+          <button id="btnCrtToggle" class="px-2 py-0.5 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-300 border border-slate-600 transition">
+            CRT: OFF
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4 Draggable, Resizable, Minimizable Ghost-HUD Floating Terminals -->
+    <div id="floatingTerminalsLayer" class="fixed inset-0 z-30 pointer-events-none">
+
+      <!-- Terminal 1: HTTP_STREAM (Top-Left) -->
+      <div id="winTerm1" class="ghost-terminal rounded-xl">
+        <div class="term-drag-handle px-3 py-1.5 border-b border-cyan-500/30 bg-[#020a14]/70 flex items-center justify-between text-[11px] font-mono">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="w-2 h-2 rounded-full bg-[#00f0ff] shrink-0"></span>
+            <span class="text-[#00f0ff] font-bold tracking-wider truncate">T01 :: HTTP_STREAM</span>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <span id="t1Status" class="text-[10px] text-slate-400">IDLE</span>
+            <button class="term-min-btn px-1.5 py-0.5 rounded bg-cyan-500/15 hover:bg-cyan-500/35 text-cyan-300 text-[10px] leading-none" title="Minimize / Expand">_</button>
+          </div>
+        </div>
+        <pre id="term1Body" class="term-body flex-1 p-2.5 text-[11px] leading-relaxed font-mono text-cyan-100 overflow-y-auto whitespace-pre-wrap break-all"></pre>
+        <div class="term-resize-handle" title="Drag to resize"></div>
+      </div>
+
+      <!-- Terminal 2: RAW_HEX (Top-Right) -->
+      <div id="winTerm2" class="ghost-terminal ghost-green rounded-xl">
+        <div class="term-drag-handle px-3 py-1.5 border-b border-[#00ff66]/30 bg-[#020a14]/70 flex items-center justify-between text-[11px] font-mono">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="w-2 h-2 rounded-full bg-[#00ff66] shrink-0"></span>
+            <span class="text-[#00ff66] font-bold tracking-wider truncate">T02 :: RAW_HEX</span>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <span id="t2Status" class="text-[10px] text-slate-400">IDLE</span>
+            <button class="term-min-btn px-1.5 py-0.5 rounded bg-[#00ff66]/15 hover:bg-[#00ff66]/35 text-[#00ff66] text-[10px] leading-none" title="Minimize / Expand">_</button>
+          </div>
+        </div>
+        <pre id="term2Body" class="term-body flex-1 p-2.5 text-[11px] leading-relaxed font-mono text-[#00ff66] overflow-y-auto whitespace-pre"></pre>
+        <div class="term-resize-handle" title="Drag to resize"></div>
+      </div>
+
+      <!-- Terminal 3: LINK_STATS (Bottom-Left) -->
+      <div id="winTerm3" class="ghost-terminal rounded-xl">
+        <div class="term-drag-handle px-3 py-1.5 border-b border-cyan-500/30 bg-[#020a14]/70 flex items-center justify-between text-[11px] font-mono">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="w-2 h-2 rounded-full bg-[#00f0ff] shrink-0"></span>
+            <span class="text-[#00f0ff] font-bold tracking-wider truncate">T03 :: LINK_STATS</span>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <span id="t3NetInfo" class="text-[10px] text-slate-400 hidden sm:inline">NET: --</span>
+            <button class="term-min-btn px-1.5 py-0.5 rounded bg-cyan-500/15 hover:bg-cyan-500/35 text-cyan-300 text-[10px] leading-none" title="Minimize / Expand">_</button>
+          </div>
+        </div>
+        <pre id="term3Body" class="term-body flex-1 p-2.5 text-[11px] leading-relaxed font-mono text-cyan-100 overflow-y-auto whitespace-pre"></pre>
+        <div class="term-resize-handle" title="Drag to resize"></div>
+      </div>
+
+      <!-- Terminal 4: SINK_MONITOR (Bottom-Right) -->
+      <div id="winTerm4" class="ghost-terminal ghost-green rounded-xl">
+        <div class="term-drag-handle px-3 py-1.5 border-b border-[#00ff66]/30 bg-[#020a14]/70 flex items-center justify-between text-[11px] font-mono">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="w-2 h-2 rounded-full bg-[#00ff66] shrink-0"></span>
+            <span class="text-[#00ff66] font-bold tracking-wider truncate">T04 :: SINK_MONITOR</span>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <span class="text-[10px] text-[#00ff66]/80">RAM: 0B</span>
+            <button class="term-min-btn px-1.5 py-0.5 rounded bg-[#00ff66]/15 hover:bg-[#00ff66]/35 text-[#00ff66] text-[10px] leading-none" title="Minimize / Expand">_</button>
+          </div>
+        </div>
+        <pre id="term4Body" class="term-body flex-1 p-2.5 text-[11px] leading-relaxed font-mono text-emerald-200 overflow-y-auto whitespace-pre-wrap"></pre>
+        <div class="term-resize-handle" title="Drag to resize"></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Custom Confirmation Modal (No native alert/confirm) -->
+  <div id="confirmModal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+    <div class="w-full max-w-sm rounded-2xl bg-slate-900 border border-slate-700 p-5 shadow-2xl space-y-4">
+      <h3 id="confirmModalTitle" class="text-sm font-bold text-slate-100">Confirm Action</h3>
+      <p id="confirmModalMsg" class="text-xs text-slate-300 leading-relaxed"></p>
+      <div class="flex justify-end gap-2">
+        <button id="confirmModalCancel" class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition">Cancel</button>
+        <button id="confirmModalOk" class="px-3 py-1.5 rounded-lg text-xs font-mono bg-rose-500 hover:bg-rose-400 text-white font-bold transition">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      'use strict';
+
+      // =========================================================================
+      // Constants & LocalStorage Keys
+      // =========================================================================
+      const GB = 1e9; // Decimal GB (1,000,000,000 bytes) for ISP quota alignment
+      const TB = 1000 * GB;
+      const STORAGE_MONTHLY = 'netburn_orbital_monthly_bytes_v2';
+      const STORAGE_HISTORY = 'netburn_orbital_history_v2';
+
+      // Guaranteed CORS (Access-Control-Allow-Origin: *) Large Assets for Automatic Failover
+      const JSDELIVR_POOL = [];
+
+      // =========================================================================
+      // Shared Application State
+      // =========================================================================
+      const state = {
+        mode: 'simple', // 'simple' | 'hacker'
+        crtEnabled: false,
+        pureOrbital: false,
+        topZIndex: 36,
+        floatingInitialized: false,
+
+        status: 'idle', // 'idle' | 'running' | 'paused' | 'completed'
+        targetGB: 35,   // 0 = Unlimited
+        workerCount: 4,
+        chunkSizeMB: 25,
+        endpointMode: 'auto', // 'auto' | 'cloudflare' | 'jsdelivr' | 'custom'
+        customUrl: '',
+
+        // Session Metrics
+        sessionBytes: 0,
+        monthlyBytes: loadMonthlyBytes(),
+        elapsedMs: 0,
+        lastTickTime: 0,
+        bytesThisSecond: 0,
+        liveMbps: 0,
+        peakMbps: 0,
+        droppedReads: 0,
+        speedHistory: new Array(60).fill(0),
+
+        // Workers
+        workers: [], // { id, status, bytes, bytesThisSec, mbps, retries, controller }
+        sessionToken: 0,
+
+        // Terminal Buffers (Strict Real-Data Only)
+        httpLogs: [],
+        hexLogs: [],
+        sinkLogs: [],
+        lastHexPush: 0,
+        lastSinkPush: 0,
+
+        // IP / VPN Identity
+        netId: {
+          ip: '---.---.---.---',
+          isp: 'Resolving...',
+          city: 'LOCALHOST',
+          country: '',
+          pingMs: null,
+          isVpnLikely: false,
+        },
+      };
+
+      // =========================================================================
+      // DOM References
+      // =========================================================================
+      const dom = {
+        body: document.body,
+        orbitalCanvas: document.getElementById('orbitalCanvas'),
+        crtOverlay: document.getElementById('crtOverlay'),
+        toastContainer: document.getElementById('toastContainer'),
+
+        simpleHeader: document.getElementById('simpleHeader'),
+        headerStatusBadge: document.getElementById('headerStatusBadge'),
+        btnSimpleModeTop: document.getElementById('btnSimpleModeTop'),
+        btnHackerModeTop: document.getElementById('btnHackerModeTop'),
+
+        simpleModeView: document.getElementById('simpleModeView'),
+        hackerModeView: document.getElementById('hackerModeView'),
+
+        // Simple Mode KPIs
+        kpiLiveMbps: document.getElementById('kpiLiveMbps'),
+        kpiLiveMBs: document.getElementById('kpiLiveMBs'),
+        kpiTargetLabel: document.getElementById('kpiTargetLabel'),
+        kpiSessionBurned: document.getElementById('kpiSessionBurned'),
+        kpiSessionBar: document.getElementById('kpiSessionBar'),
+        kpiAvgMbps: document.getElementById('kpiAvgMbps'),
+        kpiPeakMbps: document.getElementById('kpiPeakMbps'),
+        kpiActiveWorkers: document.getElementById('kpiActiveWorkers'),
+        kpiElapsed: document.getElementById('kpiElapsed'),
+        kpiEta: document.getElementById('kpiEta'),
+
+        // Monthly
+        monthlyPctBadge: document.getElementById('monthlyPctBadge'),
+        monthlySummaryText: document.getElementById('monthlySummaryText'),
+        monthlyProgressBar: document.getElementById('monthlyProgressBar'),
+        btnResetMonthly: document.getElementById('btnResetMonthly'),
+
+        // Simple Mode Controls
+        btnStart: document.getElementById('btnStart'),
+        btnPause: document.getElementById('btnPause'),
+        btnStop: document.getElementById('btnStop'),
+        presetBtns: Array.from(document.querySelectorAll('.preset-btn')),
+        customTargetInput: document.getElementById('customTargetInput'),
+        btnApplyCustomTarget: document.getElementById('btnApplyCustomTarget'),
+        workerSlider: document.getElementById('workerSlider'),
+        workerSliderVal: document.getElementById('workerSliderVal'),
+        chunkSizeSelect: document.getElementById('chunkSizeSelect'),
+        endpointSelect: document.getElementById('endpointSelect'),
+        btnTestLink: document.getElementById('btnTestLink'),
+        testLinkResult: document.getElementById('testLinkResult'),
+        customUrlWrapper: document.getElementById('customUrlWrapper'),
+        customUrlInput: document.getElementById('customUrlInput'),
+
+        // Chart, Workers, History
+        speedChartCanvas: document.getElementById('speedChartCanvas'),
+        chartScaleLabel: document.getElementById('chartScaleLabel'),
+        workerCardsGrid: document.getElementById('workerCardsGrid'),
+        historyTableBody: document.getElementById('historyTableBody'),
+        btnExportCsv: document.getElementById('btnExportCsv'),
+        btnClearHistory: document.getElementById('btnClearHistory'),
+
+        // Hacker Mode HUD
+        btnSimpleModeHacker: document.getElementById('btnSimpleModeHacker'),
+        hBtnStart: document.getElementById('hBtnStart'),
+        hBtnPause: document.getElementById('hBtnPause'),
+        hBtnStop: document.getElementById('hBtnStop'),
+        hBtnTestLink: document.getElementById('hBtnTestLink'),
+        hTargetSelect: document.getElementById('hTargetSelect'),
+        hLinkState: document.getElementById('hLinkState'),
+        hLiveMbps: document.getElementById('hLiveMbps'),
+        hBurnedGB: document.getElementById('hBurnedGB'),
+        hMonthlyPct: document.getElementById('hMonthlyPct'),
+
+        hVpnBadge: document.getElementById('hVpnBadge'),
+        hIpAddr: document.getElementById('hIpAddr'),
+        hIspAsn: document.getElementById('hIspAsn'),
+        hExitNode: document.getElementById('hExitNode'),
+        hPingMs: document.getElementById('hPingMs'),
+        hBtnRefreshIp: document.getElementById('hBtnRefreshIp'),
+
+        termOpacitySlider: document.getElementById('termOpacitySlider'),
+        termOpacityVal: document.getElementById('termOpacityVal'),
+        btnPureOrbital: document.getElementById('btnPureOrbital'),
+        btnResetLayout: document.getElementById('btnResetLayout'),
+        btnCrtToggle: document.getElementById('btnCrtToggle'),
+
+        floatingTerminalsLayer: document.getElementById('floatingTerminalsLayer'),
+        floatingWindows: [
+          document.getElementById('winTerm1'),
+          document.getElementById('winTerm2'),
+          document.getElementById('winTerm3'),
+          document.getElementById('winTerm4'),
+        ],
+        t1Status: document.getElementById('t1Status'),
+        t2Status: document.getElementById('t2Status'),
+        t3NetInfo: document.getElementById('t3NetInfo'),
+        term1Body: document.getElementById('term1Body'),
+        term2Body: document.getElementById('term2Body'),
+        term3Body: document.getElementById('term3Body'),
+        term4Body: document.getElementById('term4Body'),
+
+        // Confirm Modal
+        confirmModal: document.getElementById('confirmModal'),
+        confirmModalTitle: document.getElementById('confirmModalTitle'),
+        confirmModalMsg: document.getElementById('confirmModalMsg'),
+        confirmModalCancel: document.getElementById('confirmModalCancel'),
+        confirmModalOk: document.getElementById('confirmModalOk'),
+      };
+
+      // =========================================================================
+      // Utility Helpers
+      // =========================================================================
+      function loadMonthlyBytes() {
+        try {
+          const val = parseFloat(localStorage.getItem(STORAGE_MONTHLY));
+          return Number.isFinite(val) && val >= 0 ? val : 0;
+        } catch {
+          return 0;
+        }
+      }
+
+      function saveMonthlyBytes() {
+        try {
+          localStorage.setItem(STORAGE_MONTHLY, String(Math.floor(state.monthlyBytes)));
+        } catch { /* ignore quota errors */ }
+      }
+
+      function loadHistory() {
+        try {
+          const raw = localStorage.getItem(STORAGE_HISTORY);
+          const arr = raw ? JSON.parse(raw) : [];
+          return Array.isArray(arr) ? arr : [];
+        } catch {
+          return [];
+        }
+      }
+
+      function saveHistory(arr) {
+        try {
+          localStorage.setItem(STORAGE_HISTORY, JSON.stringify(arr.slice(0, 50)));
+        } catch { /* ignore */ }
+      }
+
+      function formatDuration(ms) {
+        const totalSec = Math.max(0, Math.floor(ms / 1000));
+        const h = String(Math.floor(totalSec / 3600)).padStart(2, '0');
+        const m = String(Math.floor((totalSec % 3600) / 60)).padStart(2, '0');
+        const s = String(totalSec % 60).padStart(2, '0');
+        return `${h}:${m}:${s}`;
+      }
+
+      function formatBytesGB(bytes) {
+        return (bytes / GB).toFixed(2);
+      }
+
+      function nowTimeStr() {
+        return new Date().toLocaleTimeString('en-GB', { hour12: false });
+      }
+
+      function showToast(message, type = 'info') {
+        const colors = {
+          info: 'border-cyan-500/50 bg-slate-900/95 text-cyan-200',
+          success: 'border-emerald-500/50 bg-slate-900/95 text-emerald-200',
+          warn: 'border-amber-500/50 bg-slate-900/95 text-amber-200',
+          error: 'border-rose-500/50 bg-slate-900/95 text-rose-200',
+        };
+        const el = document.createElement('div');
+        el.className = `pointer-events-auto px-3.5 py-2.5 rounded-xl border text-xs font-mono shadow-xl transition-all duration-300 ${colors[type] || colors.info}`;
+        el.textContent = message;
+        dom.toastContainer.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transform = 'translateY(8px)';
+          setTimeout(() => el.remove(), 300);
+        }, 3200);
+      }
+
+      let confirmCallback = null;
+      function openConfirm(title, msg, onConfirm) {
+        dom.confirmModalTitle.textContent = title;
+        dom.confirmModalMsg.textContent = msg;
+        confirmCallback = onConfirm;
+        dom.confirmModal.classList.remove('hidden');
+        dom.confirmModal.classList.add('flex');
+      }
+      function closeConfirm() {
+        dom.confirmModal.classList.add('hidden');
+        dom.confirmModal.classList.remove('flex');
+        confirmCallback = null;
+      }
+
+      // =========================================================================
+      // Dual-Mode Switching (Never Interrupts Active Stream)
+      // =========================================================================
+      function setMode(mode) {
+        state.mode = mode;
+        const isHacker = mode === 'hacker';
+
+        dom.body.classList.toggle('hacker-active', isHacker);
+        dom.simpleHeader.classList.toggle('hidden', isHacker);
+        dom.simpleModeView.classList.toggle('hidden', isHacker);
+        dom.hackerModeView.classList.toggle('hidden', !isHacker);
+        dom.orbitalCanvas.classList.toggle('hidden', !isHacker);
+
+        if (isHacker) {
+          resizeOrbitalCanvas();
+          if (!state.floatingInitialized) {
+            resetFloatingLayout();
+            state.floatingInitialized = true;
+          } else {
+            clampWindowsToViewport();
+          }
+          renderTerminals();
+        } else {
+          resizeSpeedCanvas();
+          drawSpeedChart();
+        }
+      }
+
+      // =========================================================================
+      // Live IP / VPN Telemetry HUD (Multi-Endpoint Fallback + Ping)
+      // =========================================================================
+      async function refreshNetIdentity(showFeedback = false) {
+        dom.hVpnBadge.textContent = 'PROBING...';
+        dom.hVpnBadge.className = 'px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 text-[10px] font-bold';
+
+        let ip = null;
+        let isp = 'Unknown ISP';
+        let city = 'UNKNOWN';
+        let country = '';
+
+        const providers = [
+          async () => {
+            const r = await fetch('https://ipwho.is/', { cache: 'no-store' });
+            if (!r.ok) throw new Error('ipwho.is failed');
+            const d = await r.json();
+            if (d.success === false) throw new Error('ipwho.is unsuccessful');
+            return {
+              ip: d.ip,
+              isp: d.connection?.isp || d.connection?.org || 'Unknown ISP',
+              city: d.city || 'UNKNOWN',
+              country: d.country_code || '',
+            };
+          },
+          async () => {
+            const r = await fetch('https://ipapi.co/json/', { cache: 'no-store' });
+            if (!r.ok) throw new Error('ipapi.co failed');
+            const d = await r.json();
+            return {
+              ip: d.ip,
+              isp: d.org || 'Unknown ISP',
+              city: d.city || 'UNKNOWN',
+              country: d.country_code || '',
+            };
+          },
+          async () => {
+            const r = await fetch('https://api.ipify.org?format=json', { cache: 'no-store' });
+            if (!r.ok) throw new Error('ipify failed');
+            const d = await r.json();
+            return { ip: d.ip, isp: 'ISP Restricted', city: 'EDGE', country: '' };
+          },
+        ];
+
+        for (const fn of providers) {
+          try {
+            const res = await fn();
+            if (res && res.ip) {
+              ip = res.ip;
+              isp = res.isp;
+              city = res.city;
+              country = res.country;
+              break;
+            }
+          } catch { /* try next fallback */ }
+        }
+
+        // Measure live ping latency to Cloudflare edge
+        let pingMs = null;
+        try {
+          const t0 = performance.now();
+          throw new Error('External throughput probe disabled');
+          pingMs = Math.round(performance.now() - t0);
+        } catch { /* ignore */ }
+
+        const vpnKeywords = /vpn|wireguard|cloudflare|warp|mullvad|proton|nord|express|surfshark|tailscale|digitalocean|linode|hetzner|ovh|amazon|aws|google cloud|oracle|vultr|m247|datacamp/i;
+        const isVpnLikely = vpnKeywords.test(isp);
+
+        state.netId = {
+          ip: ip || 'OFFLINE / BLOCKED',
+          isp,
+          city: city.toUpperCase(),
+          country,
+          pingMs,
+          isVpnLikely,
+        };
+
+        dom.hIpAddr.textContent = state.netId.ip;
+        dom.hIspAsn.textContent = state.netId.isp.slice(0, 28);
+        dom.hExitNode.textContent = country ? `${state.netId.city}, ${country}` : state.netId.city;
+        dom.hPingMs.textContent = pingMs !== null ? `${pingMs} ms` : '-- ms';
+
+        if (!ip) {
+          dom.hVpnBadge.textContent = 'UNRESOLVED';
+          dom.hVpnBadge.className = 'px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/40 text-[10px] font-bold';
+        } else if (isVpnLikely) {
+          dom.hVpnBadge.textContent = 'VPN / RELAY';
+          dom.hVpnBadge.className = 'px-1.5 py-0.5 rounded bg-[#00ff66]/20 text-[#00ff66] border border-[#00ff66]/50 text-[10px] font-bold';
+        } else {
+          dom.hVpnBadge.textContent = 'DIRECT ISP';
+          dom.hVpnBadge.className = 'px-1.5 py-0.5 rounded bg-cyan-500/20 text-[#00f0ff] border border-cyan-500/50 text-[10px] font-bold';
+        }
+
+        if (showFeedback) {
+          showToast(`IP Telemetry updated: ${state.netId.ip} (${dom.hExitNode.textContent})`, 'success');
+        }
+      }
+
+      // =========================================================================
+      // Shared Memory-Safe Streaming Engine (100% Real Data, Zero RAM Buildup)
+      // =========================================================================
+      function testActiveLink() { showToast('Network download testing is disabled in the hosted preview.', 'warn'); }
+
+      function pushHttpLog(line) {
+        state.httpLogs.push(`[${nowTimeStr()}] ${line}`);
+        if (state.httpLogs.length > 40) state.httpLogs.shift();
+      }
+
+      function pushHexSample(uint8Array, workerId) {
+        const now = performance.now();
+        if (now - state.lastHexPush < 160) return; // Throttle DOM updates while keeping 100% real bytes
+        state.lastHexPush = now;
+
+        const len = Math.min(16, uint8Array.length);
+        let hex = '';
+        let ascii = '';
+        for (let i = 0; i < len; i++) {
+          const b = uint8Array[i];
+          hex += b.toString(16).padStart(2, '0').toUpperCase() + ' ';
+          ascii += (b >= 32 && b <= 126) ? String.fromCharCode(b) : '.';
+        }
+        const offset = (state.droppedReads * 16).toString(16).padStart(6, '0').toUpperCase();
+        state.hexLogs.push(`W${workerId} 0x${offset}: ${hex.padEnd(48, ' ')} |${ascii}|`);
+        if (state.hexLogs.length > 22) state.hexLogs.shift();
+      }
+
+      function pushSinkLog(chunkLen, workerId) {
+        const now = performance.now();
+        if (now - state.lastSinkPush < 350) return;
+        state.lastSinkPush = now;
+        const remainTB = Math.max(0, (TB - state.monthlyBytes) / GB).toFixed(2);
+        state.sinkLogs.push(
+          `[${nowTimeStr()}] W${workerId} -> /dev/null DISCARD ${(chunkLen / 1024).toFixed(1)} KB | READS: ${state.droppedReads} | 1TB REM: ${remainTB} GB`
+        );
+        if (state.sinkLogs.length > 24) state.sinkLogs.shift();
+      }
+
+      function initWorkers() {
+        abortAllWorkers();
+        state.workers = [];
+        for (let i = 1; i <= state.workerCount; i++) {
+          state.workers.push({
+            id: i,
+            status: 'idle',
+            activeEndpoint: state.endpointMode === 'jsdelivr' ? 'jsDelivr CDN' : 'Cloudflare Edge',
+            bytes: 0,
+            bytesThisSec: 0,
+            mbps: 0,
+            retries: 0,
+            cfFailures: 0,
+            useFallback: false,
+            cdnIdx: (i - 1) % JSDELIVR_POOL.length,
+            lastError: '',
+            controller: null,
+          });
+        }
+        renderWorkerCards();
+      }
+
+      function abortAllWorkers() {
+        for (const w of state.workers) {
+          if (w.controller) {
+            try { w.controller.abort(); } catch { /* ignore */ }
+            w.controller = null;
+          }
+        }
+      }
+
+      async function runWorkerLoop() { return; }
+
+      function startEngine() { showToast('Hosted visual preview: download engine disabled.', 'warn'); }
+
+      function pauseOrResumeEngine() {
+        if (state.status === 'running') {
+          state.status = 'paused';
+          state.sessionToken += 1;
+          abortAllWorkers();
+          state.liveMbps = 0;
+          state.workers.forEach(w => { w.status = 'paused'; w.mbps = 0; w.bytesThisSec = 0; });
+          saveMonthlyBytes();
+          updateControlStates();
+          renderTerminals();
+          showToast('Session paused. All streams halted.', 'warn');
+        } else if (state.status === 'paused') {
+          startEngine();
+        }
+      }
+
+      function stopEngine(completed = false) {
+        if (state.status === 'idle') return;
+        const burned = state.sessionBytes;
+        const duration = state.elapsedMs;
+        const avgMbps = duration > 0 ? (burned * 8) / (duration / 1000) / 1e6 : 0;
+        const peak = state.peakMbps;
+
+        state.status = completed ? 'completed' : 'idle';
+        state.sessionToken += 1;
+        abortAllWorkers();
+        state.liveMbps = 0;
+        state.workers.forEach(w => { w.status = 'idle'; w.mbps = 0; w.bytesThisSec = 0; });
+        saveMonthlyBytes();
+
+        if (burned > 100000) {
+          const hist = loadHistory();
+          hist.unshift({
+            timestamp: new Date().toLocaleString(),
+            burnedGB: Number((burned / GB).toFixed(3)),
+            durationStr: formatDuration(duration),
+            avgMbps: Number(avgMbps.toFixed(2)),
+            peakMbps: Number(peak.toFixed(2)),
+            status: completed ? 'TARGET REACHED' : 'STOPPED',
+          });
+          saveHistory(hist);
+          renderHistoryTable();
+        }
+
+        updateControlStates();
+        updateAllUI();
+        renderTerminals();
+        showToast(completed ? `Target reached! Burned ${(burned / GB).toFixed(2)} GB.` : 'Session stopped and logged.', completed ? 'success' : 'info');
+      }
+
+      function completeSession() {
+        if (state.status !== 'running') return;
+        stopEngine(true);
+      }
+
+      // =========================================================================
+      // 1-Second Telemetry Sampling Loop
+      // =========================================================================
+      setInterval(() => {
+        if (state.status === 'running') {
+          const now = performance.now();
+          const dt = Math.max(200, now - state.lastTickTime);
+          state.lastTickTime = now;
+          state.elapsedMs += dt;
+
+          const dtSec = dt / 1000;
+          state.liveMbps = (state.bytesThisSecond * 8) / dtSec / 1e6;
+          if (state.liveMbps > state.peakMbps) state.peakMbps = state.liveMbps;
+          state.bytesThisSecond = 0;
+
+          for (const w of state.workers) {
+            w.mbps = (w.bytesThisSec * 8) / dtSec / 1e6;
+            w.bytesThisSec = 0;
+          }
+
+          state.speedHistory.push(state.liveMbps);
+          if (state.speedHistory.length > 60) state.speedHistory.shift();
+
+          saveMonthlyBytes();
+        } else {
+          state.liveMbps = 0;
+        }
+
+        updateAllUI();
+        if (state.mode === 'simple') {
+          drawSpeedChart();
+        } else {
+          renderTerminals();
+        }
+      }, 1000);
+
+      // =========================================================================
+      // UI Rendering (Simple Mode + Hacker Mode HUD + 4 Terminals)
+      // =========================================================================
+      function updateControlStates() {
+        const isRunning = state.status === 'running';
+        const isPaused = state.status === 'paused';
+
+        dom.btnStart.disabled = isRunning;
+        dom.btnPause.disabled = !(isRunning || isPaused);
+        dom.btnPause.textContent = isPaused ? '▶ RESUME' : '⏸ PAUSE';
+        dom.btnStop.disabled = !(isRunning || isPaused);
+
+        dom.hBtnStart.disabled = isRunning;
+        dom.hBtnPause.disabled = !(isRunning || isPaused);
+        dom.hBtnPause.textContent = isPaused ? '▶ RESUME' : '⏸ PAUSE';
+        dom.hBtnStop.disabled = !(isRunning || isPaused);
+
+        dom.workerSlider.disabled = isRunning || isPaused;
+
+        const badgeStyles = {
+          idle: 'bg-slate-800 text-slate-400 border-slate-700',
+          running: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/50',
+          paused: 'bg-amber-500/20 text-amber-300 border-amber-500/50',
+          completed: 'bg-cyan-500/20 text-cyan-300 border-cyan-500/50',
+        };
+        dom.headerStatusBadge.textContent = state.status.toUpperCase();
+        dom.headerStatusBadge.className = `px-2 py-0.5 text-[10px] font-mono font-semibold rounded-full border ${badgeStyles[state.status]}`;
+
+        dom.hLinkState.textContent = isRunning ? 'DOWNLINK LOCKED' : (isPaused ? 'PAUSED' : 'STANDBY');
+        dom.hLinkState.className = isRunning ? 'text-[#00ff66]' : (isPaused ? 'text-[#ffb800]' : 'text-slate-400');
+      }
+
+      function updateAllUI() {
+        const mbps = state.liveMbps;
+        const mbs = mbps / 8;
+        const sessionGB = state.sessionBytes / GB;
+        const avgMbps = state.elapsedMs > 0 ? (state.sessionBytes * 8) / (state.elapsedMs / 1000) / 1e6 : 0;
+
+        // Simple KPIs
+        dom.kpiLiveMbps.innerHTML = `${mbps.toFixed(2)} <span class="text-sm font-normal text-slate-400">Mbps</span>`;
+        dom.kpiLiveMBs.textContent = `${mbs.toFixed(2)} MB/s`;
+        dom.kpiSessionBurned.innerHTML = `${sessionGB.toFixed(2)} <span class="text-sm font-normal text-slate-400">GB</span>`;
+        dom.kpiTargetLabel.textContent = state.targetGB > 0 ? `TARGET: ${state.targetGB} GB` : 'TARGET: UNLIMITED';
+
+        const sessionPct = state.targetGB > 0 ? Math.min(100, (sessionGB / state.targetGB) * 100) : (state.status === 'running' ? 100 : 0);
+        dom.kpiSessionBar.style.width = `${sessionPct.toFixed(1)}%`;
+
+        dom.kpiAvgMbps.innerHTML = `${avgMbps.toFixed(2)} <span class="text-sm font-normal text-slate-400">Mbps</span>`;
+        dom.kpiPeakMbps.textContent = `Peak: ${state.peakMbps.toFixed(2)} Mbps`;
+        const activeCount = state.workers.filter(w =>
+          w.status === 'streaming' || w.status === 'connecting'
+        ).length;
+        dom.kpiActiveWorkers.textContent = `${activeCount}/${state.workerCount} WORKERS`;
+        dom.kpiElapsed.textContent = formatDuration(state.elapsedMs);
+
+        let etaStr = '--:--:--';
+        if (state.status === 'running' && state.targetGB > 0 && mbps > 0.05) {
+          const remBytes = Math.max(0, state.targetGB * GB - state.sessionBytes);
+          const remSec = (remBytes * 8) / (mbps * 1e6);
+          etaStr = formatDuration(remSec * 1000);
+        }
+        dom.kpiEta.textContent = `ETA: ${etaStr}`;
+
+        // Monthly 1 TB Goal
+        const monthlyGB = state.monthlyBytes / GB;
+        const monthlyPct = Math.min(100, (monthlyGB / 1000) * 100);
+        dom.monthlyPctBadge.textContent = `${monthlyPct.toFixed(2)}%`;
+        dom.monthlySummaryText.textContent = `${monthlyGB.toFixed(2)} GB / 1,000.00 GB`;
+        dom.monthlyProgressBar.style.width = `${monthlyPct.toFixed(2)}%`;
+
+        // Hacker HUD
+        dom.hLiveMbps.textContent = `${mbps.toFixed(2)} Mbps`;
+        dom.hBurnedGB.textContent = `${sessionGB.toFixed(2)} GB`;
+        dom.hMonthlyPct.textContent = `${monthlyPct.toFixed(1)}%`;
+
+        renderWorkerCards();
+      }
+
+      function renderWorkerCards() {
+        if (!dom.workerCardsGrid) return;
+        dom.workerCardsGrid.innerHTML = state.workers.map(w => {
+          const dotColor = w.status === 'streaming'
+            ? 'bg-emerald-400 animate-pulse-glow'
+            : w.status === 'retrying'
+              ? 'bg-rose-400'
+              : w.status === 'paused'
+                ? 'bg-amber-400'
+                : 'bg-slate-600';
+          const statusLabel = w.status === 'retrying' && w.lastError
+            ? `<span class="text-[10px] text-rose-400 truncate max-w-[120px]" title="${w.lastError}">ERR: ${w.lastError.slice(0, 18)}</span>`
+            : `<span class="text-[10px] uppercase text-slate-400">${w.status}</span>`;
+          return `
+            <div class="rounded-xl bg-slate-950/90 border border-slate-800 p-3 font-mono text-xs" title="${w.lastError || w.activeEndpoint}">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="text-slate-200 font-bold flex items-center gap-2 shrink-0">
+                  <span class="w-2 h-2 rounded-full ${dotColor}"></span>
+                  W#${w.id}
+                </span>
+                ${statusLabel}
+              </div>
+              <div class="text-cyan-400 font-bold text-sm tabular-nums">${w.mbps.toFixed(2)} Mbps</div>
+              <div class="flex items-center justify-between text-[10px] text-slate-400 mt-1">
+                <span class="truncate max-w-[115px] text-emerald-400/80">${w.activeEndpoint}</span>
+                <span class="tabular-nums">${(w.bytes / 1e6).toFixed(1)} MB</span>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderTerminals() {
+        const isRunning = state.status === 'running';
+        const idleMsg = '[ IDLE — NO ACTIVE STREAM ]\n\nPress ▶ START to lock orbital downlink.\nZero fake packets or dummy scrolling when idle.';
+
+        dom.t1Status.textContent = isRunning ? 'LIVE' : state.status.toUpperCase();
+        dom.t2Status.textContent = isRunning ? 'CAPTURING' : state.status.toUpperCase();
+
+        // Terminal 1: HTTP_STREAM
+        if (!isRunning && state.httpLogs.length === 0) {
+          dom.term1Body.textContent = idleMsg;
+        } else {
+          dom.term1Body.textContent = state.httpLogs.join('\n') || '[ WAITING FOR HTTP 200... ]';
+          dom.term1Body.scrollTop = dom.term1Body.scrollHeight;
+        }
+
+        // Terminal 2: RAW_HEX
+        if (!isRunning && state.hexLogs.length === 0) {
+          dom.term2Body.textContent = idleMsg;
+        } else {
+          dom.term2Body.textContent = state.hexLogs.join('\n') || '[ WAITING FOR UINT8ARRAY CHUNKS... ]';
+          dom.term2Body.scrollTop = dom.term2Body.scrollHeight;
+        }
+
+        // Terminal 3: LINK_STATS
+        const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+        const netSummary = conn
+          ? `${(conn.effectiveType || '4g').toUpperCase()} | RTT:${conn.rtt ?? '--'}ms | DL:${conn.downlink ?? '--'}Mbps`
+          : 'BROWSER NET API N/A';
+        dom.t3NetInfo.textContent = netSummary;
+
+        if (!isRunning) {
+          dom.term3Body.textContent = `${idleMsg}\n\nNAV.CONNECTION: ${netSummary}`;
+        } else {
+          const maxScale = Math.max(50, state.peakMbps);
+          const lines = [
+            `AGGREGATE : ${state.liveMbps.toFixed(2)} Mbps (${(state.liveMbps / 8).toFixed(2)} MB/s)`,
+            `PEAK LINK : ${state.peakMbps.toFixed(2)} Mbps | ${netSummary}`,
+            `----------------------------------------------`,
+          ];
+          for (const w of state.workers) {
+            const bars = Math.min(12, Math.round((w.mbps / (maxScale / Math.max(1, state.workerCount) + 10)) * 12));
+            const barStr = '█'.repeat(bars) + '░'.repeat(12 - bars);
+            const epShort = (w.activeEndpoint || '').slice(0, 14).padEnd(14, ' ');
+            lines.push(`W0${w.id} [${barStr}] ${w.mbps.toFixed(1).padStart(5, ' ')}M | ${epShort}`);
+          }
+          dom.term3Body.textContent = lines.join('\n');
+        }
+
+        // Terminal 4: SINK_MONITOR
+        if (!isRunning && state.sinkLogs.length === 0) {
+          dom.term4Body.textContent = `${idleMsg}\n\n1 TB QUOTA BURNED: ${(state.monthlyBytes / GB).toFixed(2)} / 1000.00 GB`;
+        } else {
+          const remGB = Math.max(0, 1000 - state.monthlyBytes / GB).toFixed(2);
+          const header = `SINK: /dev/null (0B RAM RETAINED) | 1TB LEFT: ${remGB} GB\n----------------------------------------------\n`;
+          dom.term4Body.textContent = header + (state.sinkLogs.join('\n') || '[ STREAMING... ]');
+          dom.term4Body.scrollTop = dom.term4Body.scrollHeight;
+        }
+      }
+
+      function renderHistoryTable() {
+        const hist = loadHistory();
+        if (hist.length === 0) {
+          dom.historyTableBody.innerHTML = '<tr><td colspan="6" class="py-6 text-center text-slate-500">No completed sessions yet.</td></tr>';
+          return;
+        }
+        dom.historyTableBody.innerHTML = hist.map(item => `
+          <tr class="hover:bg-slate-800/40 transition">
+            <td class="py-2.5 px-3 text-slate-300">${item.timestamp}</td>
+            <td class="py-2.5 px-3 text-emerald-400 font-semibold">${item.burnedGB.toFixed(2)} GB</td>
+            <td class="py-2.5 px-3 text-slate-300">${item.durationStr}</td>
+            <td class="py-2.5 px-3 text-cyan-400">${item.avgMbps.toFixed(2)} Mbps</td>
+            <td class="py-2.5 px-3 text-amber-400">${item.peakMbps.toFixed(2)} Mbps</td>
+            <td class="py-2.5 px-3">
+              <span class="px-2 py-0.5 rounded-full text-[10px] ${item.status === 'TARGET REACHED' ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30' : 'bg-slate-800 text-slate-300 border border-slate-700'}">
+                ${item.status}
+              </span>
+            </td>
+          </tr>
+        `).join('');
+      }
+
+      function exportHistoryCsv() {
+        const hist = loadHistory();
+        if (hist.length === 0) {
+          showToast('No session history to export.', 'warn');
+          return;
+        }
+        const rows = [
+          ['Timestamp', 'Burned_GB', 'Duration', 'Avg_Mbps', 'Peak_Mbps', 'Status'],
+          ...hist.map(h => [`"${h.timestamp}"`, h.burnedGB, h.durationStr, h.avgMbps, h.peakMbps, `"${h.status}"`]),
+        ];
+        const csv = rows.map(r => r.join(',')).join('\n');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `netburn_history_${Date.now()}.csv`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('Session history exported as CSV.', 'success');
+      }
+
+      // =========================================================================
+      // Simple Mode: 60-Second Rolling HTML5 Canvas Speed Chart
+      // =========================================================================
+      function resizeSpeedCanvas() {
+        const canvas = dom.speedChartCanvas;
+        if (!canvas || !canvas.parentElement) return;
+        const rect = canvas.parentElement.getBoundingClientRect();
+        if (rect.width === 0 || rect.height === 0) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(rect.width * dpr);
+        canvas.height = Math.floor(rect.height * dpr);
+        const ctx = canvas.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function drawSpeedChart() {
+        const canvas = dom.speedChartCanvas;
+        if (!canvas || !canvas.parentElement) return;
+        const rect = canvas.parentElement.getBoundingClientRect();
+        const w = rect.width;
+        const h = rect.height;
+        if (w <= 0 || h <= 0) return;
+
+        const ctx = canvas.getContext('2d');
+        ctx.clearRect(0, 0, w, h);
+
+        const maxVal = Math.max(20, ...state.speedHistory) * 1.15;
+        dom.chartScaleLabel.textContent = `Max: ${maxVal.toFixed(0)} Mbps`;
+
+        // Grid lines
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.12)';
+        ctx.lineWidth = 1;
+        for (let i = 1; i <= 4; i++) {
+          const y = (h / 5) * i;
+          ctx.beginPath();
+          ctx.moveTo(0, y);
+          ctx.lineTo(w, y);
+          ctx.stroke();
+        }
+
+        const pts = state.speedHistory;
+        const stepX = w / (pts.length - 1);
+
+        // Area gradient
+        const grad = ctx.createLinearGradient(0, 0, 0, h);
+        grad.addColorStop(0, 'rgba(34, 211, 238, 0.35)');
+        grad.addColorStop(1, 'rgba(34, 211, 238, 0.01)');
+
+        ctx.beginPath();
+        pts.forEach((val, idx) => {
+          const x = idx * stepX;
+          const y = h - (val / maxVal) * (h - 16) - 6;
+          if (idx === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        });
+        ctx.lineTo(w, h);
+        ctx.lineTo(0, h);
+        ctx.closePath();
+        ctx.fillStyle = grad;
+        ctx.fill();
+
+        // Stroke line
+        ctx.beginPath();
+        pts.forEach((val, idx) => {
+          const x = idx * stepX;
+          const y = h - (val / maxVal) * (h - 16) - 6;
+          if (idx === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        });
+        ctx.strokeStyle = '#22d3ee';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      }
+
+      // =========================================================================
+      // Hacker Mode: Draggable, Resizable, Minimizable Ghost-HUD Terminals
+      // =========================================================================
+      function bringToFront(winEl) {
+        state.topZIndex += 1;
+        winEl.style.zIndex = String(state.topZIndex);
+      }
+
+      function resetFloatingLayout() {
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+        const margin = 12;
+        const topOffset = vw < 768 ? 175 : 122;
+        const availH = Math.max(220, vh - topOffset - margin);
+
+        const winW = Math.max(240, Math.min(380, Math.floor(vw * 0.29)));
+        const winH = Math.max(155, Math.min(240, Math.floor((availH - margin) / 2)));
+
+        const coords = [
+          { left: margin, top: topOffset },
+          { left: Math.max(margin, vw - winW - margin), top: topOffset },
+          { left: margin, top: Math.max(topOffset, vh - winH - margin) },
+          { left: Math.max(margin, vw - winW - margin), top: Math.max(topOffset, vh - winH - margin) },
+        ];
+
+        dom.floatingWindows.forEach((win, i) => {
+          if (!win) return;
+          win.classList.remove('minimized');
+          const minBtn = win.querySelector('.term-min-btn');
+          if (minBtn) minBtn.textContent = '_';
+          win.style.width = `${winW}px`;
+          win.style.height = `${winH}px`;
+          win.style.left = `${coords[i].left}px`;
+          win.style.top = `${coords[i].top}px`;
+          win.style.zIndex = String(32 + i);
+        });
+        state.topZIndex = 36;
+      }
+
+      function clampWindowsToViewport() {
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+        dom.floatingWindows.forEach(win => {
+          if (!win) return;
+          const rect = win.getBoundingClientRect();
+          const curL = parseFloat(win.style.left) || 0;
+          const curT = parseFloat(win.style.top) || 0;
+          const maxL = Math.max(6, vw - Math.min(rect.width, vw - 12));
+          const maxT = Math.max(6, vh - 42);
+          win.style.left = `${Math.max(6, Math.min(curL, maxL))}px`;
+          win.style.top = `${Math.max(6, Math.min(curT, maxT))}px`;
+        });
+      }
+
+      function initFloatingWindowInteractions() {
+        dom.floatingWindows.forEach(win => {
+          if (!win) return;
+
+          win.addEventListener('mousedown', () => bringToFront(win));
+          win.addEventListener('touchstart', () => bringToFront(win), { passive: true });
+
+          // Minimize / Expand
+          const minBtn = win.querySelector('.term-min-btn');
+          if (minBtn) {
+            minBtn.addEventListener('click', e => {
+              e.stopPropagation();
+              const isMin = win.classList.toggle('minimized');
+              minBtn.textContent = isMin ? '▢' : '_';
+            });
+          }
+
+          // Dragging (Mouse + Touch)
+          const dragHandle = win.querySelector('.term-drag-handle');
+          if (dragHandle) {
+            const startDrag = (startX, startY) => {
+              bringToFront(win);
+              const origL = parseFloat(win.style.left) || win.getBoundingClientRect().left;
+              const origT = parseFloat(win.style.top) || win.getBoundingClientRect().top;
+
+              const onMove = (cx, cy) => {
+                const vw = window.innerWidth;
+                const vh = window.innerHeight;
+                const rect = win.getBoundingClientRect();
+                const nl = Math.max(6, Math.min(origL + (cx - startX), vw - Math.min(rect.width, vw - 12)));
+                const nt = Math.max(6, Math.min(origT + (cy - startY), vh - 40));
+                win.style.left = `${nl}px`;
+                win.style.top = `${nt}px`;
+              };
+              const mm = ev => onMove(ev.clientX, ev.clientY);
+              const tm = ev => {
+                if (ev.touches.length) {
+                  ev.preventDefault();
+                  onMove(ev.touches[0].clientX, ev.touches[0].clientY);
+                }
+              };
+              const end = () => {
+                window.removeEventListener('mousemove', mm);
+                window.removeEventListener('mouseup', end);
+                window.removeEventListener('touchmove', tm);
+                window.removeEventListener('touchend', end);
+              };
+              window.addEventListener('mousemove', mm);
+              window.addEventListener('mouseup', end);
+              window.addEventListener('touchmove', tm, { passive: false });
+              window.addEventListener('touchend', end);
+            };
+
+            dragHandle.addEventListener('mousedown', e => {
+              if (e.target.closest('.term-min-btn')) return;
+              e.preventDefault();
+              startDrag(e.clientX, e.clientY);
+            });
+            dragHandle.addEventListener('touchstart', e => {
+              if (e.target.closest('.term-min-btn')) return;
+              if (e.touches.length) startDrag(e.touches[0].clientX, e.touches[0].clientY);
+            }, { passive: true });
+          }
+
+          // Resizing (Mouse + Touch)
+          const resizeHandle = win.querySelector('.term-resize-handle');
+          if (resizeHandle) {
+            const startResize = (startX, startY) => {
+              bringToFront(win);
+              const rect = win.getBoundingClientRect();
+              const origW = rect.width;
+              const origH = rect.height;
+
+              const onResize = (cx, cy) => {
+                const maxW = window.innerWidth - rect.left - 8;
+                const maxH = window.innerHeight - rect.top - 8;
+                win.style.width = `${Math.max(220, Math.min(origW + (cx - startX), maxW))}px`;
+                win.style.height = `${Math.max(120, Math.min(origH + (cy - startY), maxH))}px`;
+              };
+              const mm = ev => onResize(ev.clientX, ev.clientY);
+              const tm = ev => {
+                if (ev.touches.length) {
+                  ev.preventDefault();
+                  onResize(ev.touches[0].clientX, ev.touches[0].clientY);
+                }
+              };
+              const end = () => {
+                window.removeEventListener('mousemove', mm);
+                window.removeEventListener('mouseup', end);
+                window.removeEventListener('touchmove', tm);
+                window.removeEventListener('touchend', end);
+              };
+              window.addEventListener('mousemove', mm);
+              window.addEventListener('mouseup', end);
+              window.addEventListener('touchmove', tm, { passive: false });
+              window.addEventListener('touchend', end);
+            };
+
+            resizeHandle.addEventListener('mousedown', e => {
+              e.preventDefault();
+              e.stopPropagation();
+              startResize(e.clientX, e.clientY);
+            });
+            resizeHandle.addEventListener('touchstart', e => {
+              e.stopPropagation();
+              if (e.touches.length) startResize(e.touches[0].clientX, e.touches[0].clientY);
+            }, { passive: true });
+          }
+        });
+      }
+
+      // =========================================================================
+      // Hacker Mode: Full-Screen 60fps 3D Wireframe Orbital Canvas
+      // =========================================================================
+      const orbital = {
+        w: 0,
+        h: 0,
+        rotY: 0,
+        radarAngle: 0,
+        satellites: [
+          { name: 'SAT-01 // RELAY', angle: 0.3, speed: 0.0072, rMul: 1.38, tiltX: 0.45, tiltZ: 0.25, color: '#00f0ff' },
+          { name: 'SAT-02 // SYNC', angle: 2.1, speed: 0.0056, rMul: 1.54, tiltX: -0.55, tiltZ: 0.35, color: '#00ff66' },
+          { name: 'SAT-03 // UPLINK', angle: 4.0, speed: 0.0064, rMul: 1.46, tiltX: 0.28, tiltZ: -0.58, color: '#ffb800' },
+          { name: 'SAT-04 // MESH', angle: 5.4, speed: 0.0050, rMul: 1.62, tiltX: 0.62, tiltZ: -0.22, color: '#00f0ff' },
+        ],
+        packets: [], // Spawned strictly on real reader.read() chunks
+        lastSpawn: 0,
+      };
+
+      function resizeOrbitalCanvas() {
+        const c = dom.orbitalCanvas;
+        if (!c) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        orbital.w = window.innerWidth;
+        orbital.h = window.innerHeight;
+        c.width = Math.floor(orbital.w * dpr);
+        c.height = Math.floor(orbital.h * dpr);
+        const ctx = c.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function spawnOrbitalPacket(byteLen, workerId) {
+        const now = performance.now();
+        if (now - orbital.lastSpawn < 45) return; // Cap visual spawn rate for smooth 60fps
+        orbital.lastSpawn = now;
+        const satIdx = (workerId - 1) % orbital.satellites.length;
+        const sizeScale = Math.min(4.5, Math.max(1.8, Math.log2(byteLen / 1024 + 2) * 0.6));
+        orbital.packets.push({
+          satIdx,
+          t: 0,
+          speed: 0.022 + Math.min(0.035, state.liveMbps / 1200),
+          size: sizeScale,
+          color: orbital.satellites[satIdx].color,
+        });
+        if (orbital.packets.length > 65) orbital.packets.shift();
+      }
+
+      function project3D(x, y, z, cx, cy) {
+        const fov = 720;
+        const scale = fov / (fov + z);
+        return { x: cx + x * scale, y: cy + y * scale, scale, z };
+      }
+
+      function animateOrbital() {
+        requestAnimationFrame(animateOrbital);
+        if (state.mode !== 'hacker') return;
+
+        const c = dom.orbitalCanvas;
+        const ctx = c.getContext('2d');
+        const w = orbital.w;
+        const h = orbital.h;
+        if (!w || !h) return;
+
+        ctx.fillStyle = '#02060d';
+        ctx.fillRect(0, 0, w, h);
+
+        const cx = w * 0.5;
+        const cy = h * 0.55;
+        const radius = Math.min(w, h) * 0.30;
+        const isRunning = state.status === 'running';
+
+        // Rotation & Radar Sweep
+        orbital.rotY += isRunning ? 0.0045 : 0.0014;
+        orbital.radarAngle = (orbital.radarAngle + (isRunning ? 0.022 : 0.007)) % (Math.PI * 2);
+
+        // Subtle atmospheric halo
+        const halo = ctx.createRadialGradient(cx, cy, radius * 0.6, cx, cy, radius * 1.42);
+        halo.addColorStop(0, 'rgba(0, 240, 255, 0.12)');
+        halo.addColorStop(0.6, 'rgba(0, 255, 102, 0.03)');
+        halo.addColorStop(1, 'rgba(0, 240, 255, 0)');
+        ctx.fillStyle = halo;
+        ctx.beginPath();
+        ctx.arc(cx, cy, radius * 1.42, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Radar Sweep Cone
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.arc(cx, cy, radius * 1.15, orbital.radarAngle, orbital.radarAngle + 0.32);
+        ctx.closePath();
+        const rGrad = ctx.createRadialGradient(cx, cy, 0, cx, cy, radius * 1.15);
+        rGrad.addColorStop(0, 'rgba(0, 240, 255, 0.14)');
+        rGrad.addColorStop(1, 'rgba(0, 240, 255, 0)');
+        ctx.fillStyle = rGrad;
+        ctx.fill();
+        ctx.restore();
+
+        // 3D Wireframe Earth: Latitude Rings
+        for (let lat = -60; lat <= 60; lat += 20) {
+          const latRad = (lat * Math.PI) / 180;
+          const rRing = Math.cos(latRad) * radius;
+          const yRing = Math.sin(latRad) * radius;
+          ctx.beginPath();
+          for (let i = 0; i <= 48; i++) {
+            const lon = (i / 48) * Math.PI * 2;
+            const x = Math.cos(lon) * rRing;
+            const z = Math.sin(lon) * rRing;
+            const p = project3D(x, yRing, z, cx, cy);
+            if (i === 0) ctx.moveTo(p.x, p.y);
+            else ctx.lineTo(p.x, p.y);
+          }
+          ctx.strokeStyle = lat === 0 ? 'rgba(0, 255, 102, 0.45)' : 'rgba(0, 240, 255, 0.22)';
+          ctx.lineWidth = lat === 0 ? 1.5 : 1;
+          ctx.stroke();
+        }
+
+        // 3D Wireframe Earth: Longitude Meridians
+        for (let lonDeg = 0; lonDeg < 180; lonDeg += 22.5) {
+          const lon = (lonDeg * Math.PI) / 180 + orbital.rotY;
+          ctx.beginPath();
+          for (let i = 0; i <= 48; i++) {
+            const lat = (i / 48) * Math.PI * 2;
+            const x = Math.cos(lat) * Math.cos(lon) * radius;
+            const y = Math.sin(lat) * radius;
+            const z = Math.cos(lat) * Math.sin(lon) * radius;
+            const p = project3D(x, y, z, cx, cy);
+            if (i === 0) ctx.moveTo(p.x, p.y);
+            else ctx.lineTo(p.x, p.y);
+          }
+          ctx.strokeStyle = 'rgba(0, 240, 255, 0.19)';
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+
+        // Ground Station Marker (User's Real City & Public IP)
+        const gsLon = orbital.rotY + 0.6;
+        const gsLat = -0.35;
+        const gsX = Math.cos(gsLat) * Math.cos(gsLon) * radius;
+        const gsY = Math.sin(gsLat) * radius;
+        const gsZ = Math.cos(gsLat) * Math.sin(gsLon) * radius;
+        const gsP = project3D(gsX, gsY, gsZ, cx, cy);
+
+        ctx.beginPath();
+        ctx.arc(gsP.x, gsP.y, isRunning ? 5 : 3.5, 0, Math.PI * 2);
+        ctx.fillStyle = '#00ff66';
+        ctx.fill();
+        ctx.font = '600 10px "JetBrains Mono", monospace';
+        ctx.fillStyle = '#00ff66';
+        ctx.fillText(`GND // ${state.netId.city} (${state.netId.ip})`, gsP.x + 8, gsP.y + 3);
+
+        // Orbiting Satellites
+        const satPositions = [];
+        for (const sat of orbital.satellites) {
+          sat.angle += isRunning ? sat.speed * 1.45 : sat.speed * 0.55;
+          const r = radius * sat.rMul;
+
+          // Draw subtle elliptical orbit path
+          ctx.beginPath();
+          for (let i = 0; i <= 60; i++) {
+            const a = (i / 60) * Math.PI * 2;
+            let ox = Math.cos(a) * r;
+            let oy = Math.sin(a) * r * Math.sin(sat.tiltX);
+            let oz = Math.sin(a) * r * Math.cos(sat.tiltX);
+            const rx = ox * Math.cos(sat.tiltZ) - oy * Math.sin(sat.tiltZ);
+            const ry = ox * Math.sin(sat.tiltZ) + oy * Math.cos(sat.tiltZ);
+            const op = project3D(rx, ry, oz, cx, cy);
+            if (i === 0) ctx.moveTo(op.x, op.y);
+            else ctx.lineTo(op.x, op.y);
+          }
+          ctx.strokeStyle = 'rgba(0, 240, 255, 0.11)';
+          ctx.lineWidth = 1;
+          ctx.stroke();
+
+          // Current satellite 3D position
+          let sx = Math.cos(sat.angle) * r;
+          let sy = Math.sin(sat.angle) * r * Math.sin(sat.tiltX);
+          let sz = Math.sin(sat.angle) * r * Math.cos(sat.tiltX);
+          const rx = sx * Math.cos(sat.tiltZ) - sy * Math.sin(sat.tiltZ);
+          const ry = sx * Math.sin(sat.tiltZ) + sy * Math.cos(sat.tiltZ);
+          const sp = project3D(rx, ry, sz, cx, cy);
+          satPositions.push(sp);
+
+          // Satellite dot + telemetry label
+          ctx.beginPath();
+          ctx.arc(sp.x, sp.y, 3.5 * sp.scale, 0, Math.PI * 2);
+          ctx.fillStyle = sat.color;
+          ctx.fill();
+
+          ctx.font = '500 10px "JetBrains Mono", monospace';
+          ctx.fillStyle = sat.color;
+          ctx.fillText(sat.name, sp.x + 7, sp.y - 4);
+        }
+
+        // Strict Real-Data Downlink Beams & Packet Particles (ONLY when running)
+        if (isRunning) {
+          // Subtle active beams from satellites to ground station
+          for (let i = 0; i < satPositions.length; i++) {
+            const sp = satPositions[i];
+            ctx.beginPath();
+            ctx.moveTo(sp.x, sp.y);
+            ctx.lineTo(gsP.x, gsP.y);
+            ctx.strokeStyle = 'rgba(0, 240, 255, 0.14)';
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
+
+          // Animate real chunk packets along arcs
+          for (let i = orbital.packets.length - 1; i >= 0; i--) {
+            const p = orbital.packets[i];
+            p.t += p.speed;
+            if (p.t >= 1) {
+              orbital.packets.splice(i, 1);
+              continue;
+            }
+            const sp = satPositions[p.satIdx];
+            const mx = (sp.x + gsP.x) * 0.5;
+            const my = (sp.y + gsP.y) * 0.5 - 35;
+            const inv = 1 - p.t;
+            const px = inv * inv * sp.x + 2 * inv * p.t * mx + p.t * p.t * gsP.x;
+            const py = inv * inv * sp.y + 2 * inv * p.t * my + p.t * p.t * gsP.y;
+
+            ctx.beginPath();
+            ctx.arc(px, py, p.size, 0, Math.PI * 2);
+            ctx.fillStyle = p.color;
+            ctx.shadowColor = p.color;
+            ctx.shadowBlur = 10;
+            ctx.fill();
+            ctx.shadowBlur = 0;
+          }
+        } else {
+          orbital.packets.length = 0;
+          // Standby Banner
+          ctx.font = '600 11px "JetBrains Mono", monospace';
+          ctx.fillStyle = 'rgba(0, 240, 255, 0.55)';
+          ctx.textAlign = 'center';
+          ctx.fillText('ORBITAL LINK: STANDBY // AWAITING REAL STREAM', cx, cy + radius + 28);
+          ctx.textAlign = 'left';
+        }
+      }
+
+      // =========================================================================
+      // Event Listeners
+      // =========================================================================
+      dom.btnSimpleModeTop.addEventListener('click', () => setMode('simple'));
+      dom.btnHackerModeTop.addEventListener('click', () => setMode('hacker'));
+      dom.btnSimpleModeHacker.addEventListener('click', () => setMode('simple'));
+
+      dom.btnStart.addEventListener('click', startEngine);
+      dom.btnPause.addEventListener('click', pauseOrResumeEngine);
+      dom.btnStop.addEventListener('click', () => stopEngine(false));
+
+      dom.hBtnStart.addEventListener('click', startEngine);
+      dom.hBtnPause.addEventListener('click', pauseOrResumeEngine);
+      dom.hBtnStop.addEventListener('click', () => stopEngine(false));
+      if (dom.hBtnTestLink) {
+        dom.hBtnTestLink.addEventListener('click', testActiveLink);
+      }
+
+      function selectTargetGB(gb) {
+        state.targetGB = gb;
+        dom.presetBtns.forEach(btn => {
+          const val = Number(btn.dataset.target);
+          const active = val === gb;
+          btn.className = active
+            ? 'preset-btn py-1.5 rounded-lg text-xs font-mono bg-cyan-500/20 text-cyan-300 border border-cyan-500/50 transition'
+            : 'preset-btn py-1.5 rounded-lg text-xs font-mono bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition';
+        });
+        if ([0, 1, 5, 10, 35, 100].includes(gb)) {
+          dom.hTargetSelect.value = String(gb);
+        }
+        updateAllUI();
+      }
+
+      dom.presetBtns.forEach(btn => {
+        btn.addEventListener('click', () => selectTargetGB(Number(btn.dataset.target)));
+      });
+
+      dom.hTargetSelect.addEventListener('change', () => {
+        selectTargetGB(Number(dom.hTargetSelect.value));
+      });
+
+      dom.btnApplyCustomTarget.addEventListener('click', () => {
+        const val = parseFloat(dom.customTargetInput.value);
+        if (!Number.isFinite(val) || val <= 0) {
+          showToast('Enter a valid positive GB target.', 'warn');
+          return;
+        }
+        selectTargetGB(val);
+        showToast(`Custom target set to ${val} GB.`, 'info');
+      });
+
+      dom.workerSlider.addEventListener('input', () => {
+        state.workerCount = Number(dom.workerSlider.value);
+        dom.workerSliderVal.textContent = String(state.workerCount);
+        if (state.status === 'idle' || state.status === 'completed') initWorkers();
+      });
+
+      dom.chunkSizeSelect.addEventListener('change', () => {
+        state.chunkSizeMB = Number(dom.chunkSizeSelect.value);
+      });
+
+      dom.endpointSelect.addEventListener('change', () => {
+        state.endpointMode = dom.endpointSelect.value;
+        dom.customUrlWrapper.classList.toggle('hidden', state.endpointMode !== 'custom');
+        state.workers.forEach(w => {
+          w.useFallback = false;
+          w.cfFailures = 0;
+        });
+      });
+
+      dom.btnTestLink.addEventListener('click', testActiveLink);
+
+      dom.customUrlInput.addEventListener('input', () => {
+        state.customUrl = dom.customUrlInput.value.trim();
+      });
+
+      dom.btnResetMonthly.addEventListener('click', () => {
+        openConfirm('Reset Monthly 1 TB Counter?', 'This will reset your saved monthly burned total back to 0.00 GB.', () => {
+          state.monthlyBytes = 0;
+          saveMonthlyBytes();
+          updateAllUI();
+          showToast('Monthly quota counter reset.', 'info');
+        });
+      });
+
+      dom.btnExportCsv.addEventListener('click', exportHistoryCsv);
+      dom.btnClearHistory.addEventListener('click', () => {
+        openConfirm('Clear Session History?', 'All saved session records will be permanently removed from localStorage.', () => {
+          saveHistory([]);
+          renderHistoryTable();
+          showToast('Session history cleared.', 'info');
+        });
+      });
+
+      dom.hBtnRefreshIp.addEventListener('click', () => refreshNetIdentity(true));
+
+      dom.termOpacitySlider.addEventListener('input', () => {
+        const pct = Number(dom.termOpacitySlider.value);
+        dom.termOpacityVal.textContent = `${pct}%`;
+        document.documentElement.style.setProperty('--term-alpha', (pct / 100).toFixed(2));
+      });
+
+      dom.btnPureOrbital.addEventListener('click', () => {
+        state.pureOrbital = !state.pureOrbital;
+        dom.floatingTerminalsLayer.classList.toggle('hidden', state.pureOrbital);
+        dom.btnPureOrbital.textContent = state.pureOrbital ? '◉ SHOW TERMINALS' : '◎ PURE ORBITAL';
+      });
+
+      dom.btnResetLayout.addEventListener('click', () => {
+        if (state.pureOrbital) {
+          state.pureOrbital = false;
+          dom.floatingTerminalsLayer.classList.remove('hidden');
+          dom.btnPureOrbital.textContent = '◎ PURE ORBITAL';
+        }
+        resetFloatingLayout();
+        showToast('Terminals snapped to 4 corners.', 'info');
+      });
+
+      dom.btnCrtToggle.addEventListener('click', () => {
+        state.crtEnabled = !state.crtEnabled;
+        dom.crtOverlay.classList.toggle('hidden', !state.crtEnabled);
+        dom.btnCrtToggle.textContent = state.crtEnabled ? 'CRT: ON' : 'CRT: OFF';
+      });
+
+      dom.confirmModalCancel.addEventListener('click', closeConfirm);
+      dom.confirmModalOk.addEventListener('click', () => {
+        if (confirmCallback) confirmCallback();
+        closeConfirm();
+      });
+
+      window.addEventListener('resize', () => {
+        resizeSpeedCanvas();
+        drawSpeedChart();
+        resizeOrbitalCanvas();
+        if (state.mode === 'hacker') clampWindowsToViewport();
+      });
+
+      window.addEventListener('beforeunload', saveMonthlyBytes);
+
+      // =========================================================================
+      // Initialization
+      // =========================================================================
+      initWorkers();
+      initFloatingWindowInteractions();
+      renderHistoryTable();
+      updateControlStates();
+      updateAllUI();
+      resizeSpeedCanvas();
+      drawSpeedChart();
+      resizeOrbitalCanvas();
+      refreshNetIdentity(false);
+      requestAnimationFrame(animateOrbital);
+    });
+  </script>
+<div role="status" style="position:fixed;bottom:8px;left:50%;transform:translateX(-50%);z-index:99999;background:#172638;color:#ffe5a0;border:1px solid #94723d;padding:6px 12px;border-radius:7px;font:12px monospace;max-width:90%;text-align:center">Hosted preview — download engine disabled</div>
+</body>
+</html>
